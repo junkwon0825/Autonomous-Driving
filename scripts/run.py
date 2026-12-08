@@ -113,6 +113,8 @@ def cmd_test(config, name, checkpoint, fixed_tau=None):
 
     results = ROOT / "results" / "runs" / name
     selection_path = results / "selection.json"
+    if fixed_tau is not None and config.get("requires_decisions", True):
+        sys.exit("--fixed-tau is only for the Phase 1 baseline")
     tag = "test" if fixed_tau is None else f"test_tau{fixed_tau}"
     output = results / f"{tag}.json"
     if output.is_file():

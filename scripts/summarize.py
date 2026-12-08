@@ -58,7 +58,7 @@ def collect():
                        run_time_ms=test["run_time_ms"]["mean"], over_200ms=test["run_time_ms"]["over_200ms"])
             base = per_image(RUNS / f"B0_s{seed}" / "test_per_image.csv")
             if run != "B0" and base is not None:
-                delta, low, high = paired_bootstrap(per_image(folder / "test_per_image.csv"), base, n=2000)
+                delta, low, high = paired_bootstrap(per_image(folder / "test_per_image.csv"), base)
                 row.update(test_delta_dice=delta, test_ci_low=low, test_ci_high=high)
         rows.append(row)
     return sorted(rows, key=lambda r: (ORDER.index(r["run"]) if r["run"] in ORDER else 99, r["seed"] != 42, r["seed"]))

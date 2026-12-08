@@ -347,4 +347,8 @@ B0 → E1에서 동시에 바뀌는 것: ① 인코더 구조(평범한 Conv 블
 ## 변경 기록
 | 날짜 | 위치 | 변경 전 | 변경 후 | 이유 | test 개봉 전/후 |
 |---|---|---|---|---|---|
-| (없음) | | | | | |
+| 2026-12-08 | 구성·선택 파일 위치 | `experiments/<run>/` | `results/phase2_composition.json`, `results/phase2_decisions.json`, `results/runs/<run>/selection.json` | `experiments/`는 git 제외라 커밋 증거를 남길 수 없음 | 전 |
+| 2026-12-08 | 평가 구현 위치 | `predict_tusimple.py` 수정 | 새 `evaluation.py`·`scripts/run.py` | 기존 baseline 코드를 보존 | 전 |
+| 2026-12-08 | §1.2 빈 GT 확인(수정 아님, 기록) | — | train 3,268장 중 빈 마스크 0장 (선택 확정 후 확인) | Phase 2 시작 시 확인 항목을 늦게 수행 | 전 |
+| 2026-12-08 | §5 best 동점(빈틈, 기록) | L1·L2 차이 0.00026(<0.001), 파라미터·TTA 동일 | 구현대로 후보 순서상 앞인 L1 (Dice 최대로 읽어도 L1) | 사전 등록에 그다음 동점 규칙이 없음 | 전 |
+| 2026-12-08 | 개봉 전 점검 반영 | summarize.py test Δ CI 2,000회, `--fixed-tau`가 Phase 2에도 허용 | 10,000회(등록값), `--fixed-tau`는 baseline 전용 | `docs/pre_unseal_check.md` | 전 |
