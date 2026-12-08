@@ -10,3 +10,4 @@
 - 00:20 [runner] 실패 사례 72장 블라인드 태깅 위임. [main] E0(사전 등록 §9 선택 실험)는 test 개봉 후라 0531 비교만 실행
 - 00:30 [deep-reasoner] 결과 해석·최종 결론(docs/conclusions.md) 위임
 - 00:50 [verifier] README·DECK_SUMMARY·conclusions·비교표 수치 독립 검증 위임
+- 01:10 [main] 검증 지적 반영. 참고: verifier의 --help 실행으로 일부 스크립트가 실제 실행됨(결과 파일은 HEAD와 동일)

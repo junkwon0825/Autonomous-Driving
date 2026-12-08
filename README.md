@@ -22,7 +22,7 @@ Kaggle 대회 데이터는 TuSimple이다 (MEASURED, [docs/dataset_identity.md](
 | 선택 (early stopping·임계값·후처리) | 0531 | 358 |
 | 보고 | TuSimple test | 2,782 |
 
-누수 점검(`results/leakage_check.json`): 선택 0531의 7장이 test와 바이트 동일해 7장을 뺀 값도 함께 계산했다. test 0601 장면은 학습 0601과 시간상 가까운 것이 있다.
+누수 점검(`results/leakage_check.json`): 선택 0531의 7장이 test와 바이트 동일해 7장을 뺀 값도 함께 계산했다. test 0601 819장은 모두 학습 0601 클립과 10초 이내(811장은 3초 이내)라 같은 주행에 대한 평가다.
 
 ## 3. 방법
 
@@ -59,12 +59,12 @@ Kaggle 대회 데이터는 TuSimple이다 (MEASURED, [docs/dataset_identity.md](
 
 ### 4.3 기존 baseline과 논문
 
-- 기존 Kaggle 체크포인트: test Dice 0.7613 (τ 0.35), Acc 0.9335 / FP 0.1081 / FN 0.1068. 학습 데이터·epoch·선택 split이 새 B0와 달라 원인을 나눌 수 없다.
+- 기존 Kaggle 체크포인트(단일 실행): test Dice 0.7613 (사전 고정 τ 0.35) / 0.7609 (0601에서 고른 τ 0.30), Acc 0.9335 / FP 0.1081 / FN 0.1068. 학습 데이터·epoch·선택 split이 새 B0와 달라 원인을 나눌 수 없다.
 - 논문 수치(EXTERNAL, Acc 93.02–96.64%)와의 비교표: [results/tusimple_comparison.md](results/tusimple_comparison.md). 조건이 맞지 않는 참고용이다.
 
 ### 4.4 배포 ([results/deploy.md](results/deploy.md))
 
-RTX 4060 Laptop, batch 1, 288×512, 모델 forward만(후처리 제외).
+단일 실행. RTX 4060 Laptop, batch 1, 288×512, 모델 forward만(후처리 제외).
 
 | 모델 | PyTorch FP32 ms | ONNX Runtime ms | test Dice (seed 42) |
 |---|---:|---:|---:|
@@ -84,7 +84,7 @@ val DiceMulti 0.9238 (배경 포함), 차선 두 클래스 평균 0.8865. **주�
 
 ## 5. 실패 분석
 
-0531에서 Dice 하위 36장을 모델 이름·점수를 가리고 태깅 (**AI 시각 판정, 사람 검토 필요**, 복수 태그).
+0531에서 Dice 하위 36장을 모델 이름·점수를 가리고 태깅 (seed 42 단일 실행, **AI 시각 판정, 사람 검토 필요**, 복수 태그).
 
 | 태그 | B0 | L1 |
 |---|---:|---:|
@@ -101,6 +101,7 @@ val DiceMulti 0.9238 (배경 포함), 차선 두 클래스 평균 0.8865. **주�
 - 선택 split이 358장, 하루치다. 부트스트랩 CI는 학습 seed와 장면 변동을 반영하지 않는다.
 - seed 반복은 B0·E1·L1·T1만 했다(T1 seed 7·2026은 test 개봉 후 규칙대로 늦게 실행). 나머지는 단일 실행이다.
 - 후처리 값 일부가 격자 끝에서 선택됐다.
+- M1은 best epoch가 상한(15)과 같아 수렴 전에 멈췄을 수 있다.
 - E1은 구조·사전학습·정규화를 함께 바꾼 비교다. 사전학습만 분리한 E0 비교는 0531에서만 했고 차이 불명이다.
 - 모든 지연 측정은 노트북 GPU 한 대, 한 번의 세션이다.
 
@@ -108,13 +109,15 @@ val DiceMulti 0.9238 (배경 포함), 차선 두 클래스 평균 0.8865. **주�
 
 데이터(`data/`)와 체크포인트(`experiments/`)는 저장소에 없다. Windows, Python 3.12 기준이며 아래는 Git Bash 문법이다.
 
+주의: `check_identity.py`, `make_gt_masks.py`, `check_leakage.py`, `summarize.py`, `deploy.py`는 옵션(`--help` 포함)을 보지 않고 바로 실행해 결과 파일을 다시 쓴다.
+
 ```bash
-python3.12 -m venv .venv
+python3.12 -m venv .venv   # Python 3.12 실행 파일 경로를 쓴다
 .venv/Scripts/python.exe -m pip install -r requirements.txt
 .venv/Scripts/python.exe -m pip install -e .
 .venv/Scripts/python.exe -m pytest tests -q
 
-# 준비: data/raw/lanesegmentationchallenge/ (대회 데이터), data/tusimple/ (공식 라벨 JSON)
+# 준비: data/raw/lanesegmentationchallenge/ (대회 데이터), data/tusimple/ (공식 라벨 JSON, scripts/download_tusimple_labels.ps1)
 PY=.venv/Scripts/python.exe
 $PY scripts/check_identity.py
 $PY scripts/make_gt_masks.py
@@ -132,6 +135,10 @@ $PY scripts/decide.py finalize     # 선택 설정·반복 대상
 $PY scripts/summarize.py           # 표·그림
 $PY scripts/deploy.py              # ONNX·지연 (GPU가 비어 있을 때)
 $PY scripts/run_carla.py           # CARLA
+$PY scripts/make_carla_notebook.py # CARLA 노트북 생성·실행
+$PY scripts/run.py train --config configs/phase2/E0.yaml   # E0 (0531 비교만)
+$PY scripts/failure_overlays.py make    # 블라인드 overlay (태그 작성 후 count)
+# Phase 1 baseline: configs/phase2/baseline_kaggle.yaml 로 select -> test, test --fixed-tau 0.35
 ```
 
 `test`는 결과 파일이 이미 있으면 다시 돌지 않는다. 처음부터 재현하려면 새 clone에서 `results/runs/`를 비우고 시작한다.

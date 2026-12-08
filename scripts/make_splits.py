@@ -1,6 +1,6 @@
 """Phase 2 고정 분할 manifest 생성: 학습 0313+0601 / 선택 0531 / 보고 TuSimple test.
 
-경로는 data/ 기준 상대 경로. test 정답 마스크는 scripts/make_test_masks.py 가 만든다.
+경로는 data/ 기준 상대 경로. test 정답 마스크는 scripts/make_gt_masks.py 가 만든다.
 """
 import argparse
 import csv

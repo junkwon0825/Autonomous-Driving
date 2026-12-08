@@ -8,7 +8,7 @@
 | 모델 | 업샘플 | 주요 연산 | 근거 |
 |---|---|---|---|
 | scratch U-Net (B0·L1) | `ConvTranspose2d` (kernel 2, stride 2) | Conv, BatchNorm, ReLU, MaxPool, ConvTranspose, Concat. 크기가 어긋나면 bilinear 보간 | [코드] `src/lane_segmentation/model.py` |
-| smp U-Net (E1: ResNet34, M1: MobileNetV2) | smp 디코더의 nearest `Resize` 5개 (asymmetric, floor) | 위에 더해 입력 정규화(Sub·Div), Pad·Slice, 잔차 Add 또는 depthwise Conv | [코드] `src/lane_segmentation/experiment.py` `Net`. [측정] 내보낸 ONNX 그래프에서 확인 |
+| smp U-Net (E1: ResNet34, M1: MobileNetV2) | smp 디코더의 nearest `Resize` 5개 (asymmetric, floor) | 위에 더해 입력 정규화(Sub·Div), 패딩 코드에서 생긴 Mod·Shape·Slice·Concat(Pad 노드는 없음), 잔차 Add 또는 depthwise Conv | [코드] `src/lane_segmentation/experiment.py` `Net`. [측정] 내보낸 ONNX 그래프에서 확인 |
 
 [측정] 내보낸 ONNX(opset 17) 노드 수: B0 = Conv 19, Relu 18, MaxPool 4, ConvTranspose 4, Concat 4. E1 = Conv 47, Relu 43, Add 18, Resize 5 외 Shape·Slice·Cast 등. M1 = Conv 63, Clip 35(ReLU6), Resize 5 외. 세 그래프 모두 BatchNormalization 노드가 없다(내보낼 때 Conv에 접힘). smp 그래프의 Mod·Shape·Slice는 `Net`의 동적 패딩 코드에서 나온 것으로 보이며 [추정], 고정 크기로 내보내면 없앨 수 있다.
 
@@ -26,7 +26,7 @@
 
 ## 4. 입력 전처리와 후처리
 
-- [코드] smp 모델은 정규화와 32배수 패딩이 모델 안에 있어 ONNX 그래프에 포함된다. NPU가 `Pad`·`Slice`를 지원하지 않으면 호스트 전처리로 빼야 한다 [추정].
+- [코드] smp 모델은 정규화와 32배수 패딩이 모델 안에 있어 ONNX 그래프에 포함된다. NPU가 `Slice`·`Shape` 같은 연산을 지원하지 않으면 호스트 전처리로 빼야 한다 [추정].
 - [코드] TuSimple 후처리(차선 점 추출)는 CPU에서 도는 NumPy/SciPy 코드라 NPU 대상이 아니다. 전체 지연시간은 모델 추론만으로 정해지지 않는다.
 
 ## 5. 양자화
