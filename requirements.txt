@@ -4,7 +4,7 @@ torchvision==0.26.0+cu128
 segmentation-models-pytorch==0.6.0
 timm==1.0.31
 onnx
-onnxruntime-gpu
+onnxruntime-gpu==1.23.2  # 1.32 is built for CUDA 13 and falls back to CPU with torch cu128
 matplotlib
 pandas
 opencv-python

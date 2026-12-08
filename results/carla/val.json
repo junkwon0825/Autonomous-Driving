@@ -1,0 +1,29 @@
+{
+  "grade": "MEASURED",
+  "note": "단일 실행(seed 42)",
+  "metric": "dice_multi = fastai DiceMulti 정의(배경 포함)",
+  "val": {
+    "dice_background": 0.9983831660942066,
+    "dice_left": 0.8628014283181806,
+    "dice_right": 0.9102481105070627,
+    "dice_multi": 0.9238109016398166,
+    "dice_lane_mean": 0.8865247694126217
+  },
+  "selection": {
+    "dice_background": 0.998398753029483,
+    "dice_left": 0.8678496357217199,
+    "dice_right": 0.9043748488584644,
+    "dice_multi": 0.9235410792032225,
+    "dice_lane_mean": 0.8861122422900922
+  },
+  "best_epoch": 13,
+  "epochs_run": 15,
+  "git": {
+    "commit": "7c50388ef31a2df1675a034c525e49736a6605c5",
+    "dirty_code": ""
+  },
+  "checkpoint_sha256": "f136f87ced79dcabef48f04207b32ec33e5bb59bdc122f0151e860c38ab51237",
+  "dataset_zip_sha256": "ac825f9d3b2dc8d720667fb077abbbd4a76e963900a1e8df9afe53746742c245",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "torch": "2.11.0+cu128"
+}

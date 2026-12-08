@@ -8,12 +8,14 @@
 | 모델 | 업샘플 | 주요 연산 | 근거 |
 |---|---|---|---|
 | scratch U-Net (B0·L1) | `ConvTranspose2d` (kernel 2, stride 2) | Conv, BatchNorm, ReLU, MaxPool, ConvTranspose, Concat. 크기가 어긋나면 bilinear 보간 | [코드] `src/lane_segmentation/model.py` |
-| smp U-Net (E1: ResNet34, M1: MobileNetV2) | smp 디코더의 보간(`Resize`) | 위에 더해 입력 정규화(Sub·Div), Pad·Slice, 잔차 Add 또는 depthwise Conv | [코드] `src/lane_segmentation/experiment.py` `Net`. 디코더 보간 방식은 내보낸 ONNX 그래프의 연산 목록(`results/deploy.json`)으로 확인 |
+| smp U-Net (E1: ResNet34, M1: MobileNetV2) | smp 디코더의 nearest `Resize` 5개 (asymmetric, floor) | 위에 더해 입력 정규화(Sub·Div), Pad·Slice, 잔차 Add 또는 depthwise Conv | [코드] `src/lane_segmentation/experiment.py` `Net`. [측정] 내보낸 ONNX 그래프에서 확인 |
 
-## 2. 업샘플: ConvTranspose 대 bilinear Resize
+[측정] 내보낸 ONNX(opset 17) 노드 수: B0 = Conv 19, Relu 18, MaxPool 4, ConvTranspose 4, Concat 4. E1 = Conv 47, Relu 43, Add 18, Resize 5 외 Shape·Slice·Cast 등. M1 = Conv 63, Clip 35(ReLU6), Resize 5 외. 세 그래프 모두 BatchNormalization 노드가 없다(내보낼 때 Conv에 접힘). smp 그래프의 Mod·Shape·Slice는 `Net`의 동적 패딩 코드에서 나온 것으로 보이며 [추정], 고정 크기로 내보내면 없앨 수 있다.
+
+## 2. 업샘플: ConvTranspose 대 Resize
 
 - [출처] ONNX `Resize`는 `mode`(nearest/linear/cubic)와 `coordinate_transformation_mode`(half_pixel, align_corners, asymmetric, pytorch_half_pixel 등)를 속성으로 가진다. https://onnx.ai/onnx/operators/onnx__Resize.html (페이지 요약으로 확인, 원문 그대로의 인용은 아님)
-- [추정] 같은 "bilinear"라도 좌표 변환 방식이 런타임마다 다르게 지원될 수 있다. 변환 뒤에는 PyTorch 출력과 수치 대조가 필요하다.
+- [추정] 같은 보간 이름이라도 좌표 변환 방식이 런타임마다 다르게 지원될 수 있다. 변환 뒤에는 PyTorch 출력과 수치 대조가 필요하다.
 - [추정] `ConvTranspose`는 학습 파라미터가 있어 양자화 대상이고, `Resize`는 파라미터가 없다. 어느 쪽이 빠른지는 NPU마다 다르며 **측정 전에는 말할 수 없다.**
 - [출처] Android NNAPI 연산 표에는 `RESIZE_BILINEAR`와 `TRANSPOSE_CONV_2D`가 모두 있다. 다만 같은 페이지가 NNAPI는 Android 15에서 deprecated라고 경고한다. https://developer.android.com/ndk/guides/neuralnetworks
 

@@ -1,0 +1,18 @@
+{
+  "fit": 2737,
+  "selection": 308,
+  "val": 129,
+  "fit_frames": [
+    0,
+    2860
+  ],
+  "selection_frames": [
+    2891,
+    3203
+  ],
+  "val_nearest_fit_frame_gap": {
+    "median": 1.0,
+    "max": 285,
+    "within_5_frames": 101
+  }
+}

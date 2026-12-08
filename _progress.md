@@ -6,3 +6,5 @@
 - 18:43 [main] Phase 1 완료(baseline Acc 0.9335). 논문 수치 원문 확인은 [web-fetch]에 위임. Phase 2 seed 42 큐 백그라운드 시작
 - 18:46 [web-fetch] CULane 공식 페이지·CARLA 예시 해법 원문 확인 위임. [main] CULane 평가 코드·계획, CARLA 다운로드(2.0GB, CC-BY-SA-4.0), deploy.py 작성
 - 21:05 [main] Phase 2 seed 42 학습·0531 선택 완료. 효과 있는 요소 없음→C1 없음, best=L1. [deep-reasoner] test 개봉 전 점검(E1이 B0와 같은 원인 포함) 위임
+- 21:30 [main] 개봉 전 점검 반영·커밋. seed 42 test 7건 + seed 7·2026 반복 큐 시작
+- 00:20 [runner] 실패 사례 72장 블라인드 태깅 위임. [main] E0(사전 등록 §9 선택 실험)는 test 개봉 후라 0531 비교만 실행
