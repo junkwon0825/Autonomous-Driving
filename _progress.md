@@ -4,3 +4,4 @@
 - 18:07 [deep-reasoner] 사전 등록 기준(docs/preregistration.md) 작성 위임
 - 18:30 [main] Phase 0 완료(pytest 30 passed). 동일성 확정(k=18, Dice 0.9668), 분할·누수 점검, 평가 코드 작성
 - 18:43 [main] Phase 1 완료(baseline Acc 0.9335). 논문 수치 원문 확인은 [web-fetch]에 위임. Phase 2 seed 42 큐 백그라운드 시작
+- 18:46 [web-fetch] CULane 공식 페이지·CARLA 예시 해법 원문 확인 위임. [main] CULane 평가 코드·계획, CARLA 다운로드(2.0GB, CC-BY-SA-4.0), deploy.py 작성
