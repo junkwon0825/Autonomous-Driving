@@ -8,7 +8,13 @@
 | 모델 | 학습 / 선택 | Acc | FP | FN | F1 (파생) | mean Dice | 원본 파일 |
 |---|---|---:|---:|---:|---:|---:|---|
 | baseline: scratch U-Net, BCE, 288×512 (기존 Kaggle 체크포인트) | 0313+0531 / 0601, 단일 실행 | 0.9335 | 0.1081 | 0.1068 | 0.8925 | 0.7609 (τ 0.30) | `results/tusimple/baseline_test_eval.json` |
+| B0: scratch U-Net, BCE, 288×512 | 0313+0601 / 0531, seed 3개 평균±표준편차 | 0.9438 ± 0.0018 | 0.0852 ± 0.0084 | 0.0729 ± 0.0039 | 0.9209 ± 0.0037 | 0.7846 ± 0.0042 | `results/ablation_groups.json` |
+| E1: ResNet34 U-Net (ImageNet) | 같음, seed 3개 | 0.9456 ± 0.0009 | 0.0827 ± 0.0076 | 0.0653 ± 0.0030 | 0.9259 ± 0.0028 | 0.7835 ± 0.0009 | `results/ablation_groups.json` |
+| L1: scratch U-Net, BCE+Dice | 같음, seed 3개 | 0.9386 ± 0.0013 | 0.0860 ± 0.0056 | 0.0916 ± 0.0043 | 0.9112 ± 0.0041 | 0.7800 ± 0.0061 | `results/ablation_groups.json` |
+| M1: MobileNetV2 U-Net (ImageNet) | 같음, 단일 실행 | 0.9472 | 0.0803 | 0.0712 | 0.9242 | 0.7861 | `results/ablation_groups.json` |
 
+- B0·E1·L1·M1의 τ·후처리는 실행마다 0531에서 선택했다(`results/ablation.md`). baseline 행과 새 행은 학습 데이터·epoch·선택 split이 달라 한 변수 비교가 아니다.
+- 아래는 baseline 행 설명이다.
 - 후처리(0601에서 F1 기준 선택): τ 0.3, gate 60, min_points 8, band 1. gate·min_points·band 세 값이 격자 끝에서 선택됐다(격자 밖에 더 나은 값이 있을 수 있음, test를 본 뒤에는 넓히지 않음).
 - F1 = 2PR/(P+R), P = 1 − FP, R = 1 − FN. 공식 스크립트 출력이 아니라 파생값이며, 다른 논문의 F1 정의와 같다고 가정하면 안 된다.
 - run_time: 평균 46.8 ms, p95 51.4 ms, 200 ms 초과 0장 (이미지 열기~후처리 완료, RTX 4060 Laptop, batch 1). 공식 200 ms 규칙 적용.
