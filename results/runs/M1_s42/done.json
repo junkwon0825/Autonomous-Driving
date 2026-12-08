@@ -1,0 +1,22 @@
+{
+  "command": "C:\\projects\\lane-detection-benchmark\\scripts\\run.py train --config configs/phase2/M1.yaml",
+  "seed": 42,
+  "git": {
+    "commit": "4287fa5b2523bd4020cc04ad61834491f3706138",
+    "dirty_code": "?? scripts/failure_overlays.py\n?? scripts/summarize.py"
+  },
+  "data_sha256": {
+    "train": "2d62765c577f60b85fdb395e3f06952c3dfbdc067344e4150d996a1a87843355",
+    "sel": "06674050f8c14da166ace4179ee9d70ca64e385a0f4206a93cde14f799f826f2"
+  },
+  "archive_sha256": "22f5aeb5cd174da84ad96592a177a3fbb78db64d1b356f32befa795871eb1441",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "torch": "2.11.0+cu128",
+  "parameters": 6628945,
+  "best_epoch": 15,
+  "best_val_loss": 0.042829774351343095,
+  "epochs_run": 15,
+  "train_seconds": 988.8152786000283,
+  "peak_vram_mb": 802.63330078125,
+  "checkpoint_sha256": "477d5370c747141d6376d11788c11bfd7c009d63c11cbd663fa0fa1d5f846759"
+}
