@@ -1,0 +1,42 @@
+{
+  "archive": "lanesegmentationchallenge.zip",
+  "archive_bytes": 1292489382,
+  "train_images": 3216,
+  "validation_images": 410,
+  "test_images": 2782,
+  "sequence_groups": {
+    "0313": 2858,
+    "0531": 358,
+    "0601": 410
+  },
+  "validation_group": "0601",
+  "image_sizes": {
+    "1280x720": 3626
+  },
+  "mask_sizes": {
+    "1280x720": 3626
+  },
+  "mask_grayscale_values": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    247,
+    248,
+    249,
+    250,
+    251,
+    252,
+    253,
+    254,
+    255
+  ],
+  "mask_threshold": 127,
+  "foreground_fraction": 0.042757884438967025,
+  "sample_submission": "sample_submission.csv"
+}

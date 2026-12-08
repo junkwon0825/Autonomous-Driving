@@ -1,0 +1,14 @@
+3c3
+< import ujson as json
+---
+> import json  # py3: ujson -> json (동작 동일)
+98c98
+<         print LaneEval.bench_one_submit(sys.argv[1], sys.argv[2])
+---
+>         print(LaneEval.bench_one_submit(sys.argv[1], sys.argv[2]))
+100,101c100,101
+<         print e.message
+<         sys.exit(e.message)
+---
+>         print(str(e))
+>         sys.exit(str(e))
