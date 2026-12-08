@@ -13,3 +13,4 @@ experiments/
 results/prob_cache/
 kaggle.json
 .kaggle/
+results/runs/*/test_pred_*.json

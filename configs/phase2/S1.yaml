@@ -1,0 +1,10 @@
+id: S1
+seed: 42
+model: unet
+loss: bce
+image_size: [360, 640]
+batch_size: 2
+learning_rate: 0.001
+weight_decay: 0.0001
+epochs: 15
+early_stopping_patience: 4

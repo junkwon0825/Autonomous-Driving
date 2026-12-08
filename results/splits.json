@@ -1,0 +1,22 @@
+{
+  "counts": {
+    "train": 3268,
+    "sel": 358,
+    "sel0601": 410,
+    "test": 2782
+  },
+  "sha256": {
+    "train": "2d62765c577f60b85fdb395e3f06952c3dfbdc067344e4150d996a1a87843355",
+    "sel": "06674050f8c14da166ace4179ee9d70ca64e385a0f4206a93cde14f799f826f2",
+    "sel0601": "a74b79ce215519415e4005d01db106b79a0da33fcc4abd9ffc7fd8f0ae534f57",
+    "test": "9e8cb35ff35c2d41282b8c2ae68a7b2e6efe9177f734ec5d9a487943babdaa9d"
+  },
+  "overlap": {
+    "train-sel:image": 0,
+    "train-sel:raw_file": 0,
+    "train-test:image": 0,
+    "train-test:raw_file": 0,
+    "sel-test:image": 0,
+    "sel-test:raw_file": 0
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "thickness": 18,
+  "test_masks": {
+    "count": 2782,
+    "foreground_fraction": 0.04235860632463655,
+    "empty": 0
+  },
+  "sel0531_masks": {
+    "count": 358,
+    "foreground_fraction": 0.03892833934667908,
+    "empty": 0
+  },
+  "sel0601_masks": {
+    "count": 410,
+    "foreground_fraction": 0.04962429338160569,
+    "empty": 0
+  }
+}
