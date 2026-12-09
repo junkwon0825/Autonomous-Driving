@@ -23,3 +23,4 @@
 | 2026-12-08 | P3 | CARLA 3클래스 U-Net, CE+Dice (seed 42) | val DiceMulti 0.9238, 차선 평균 0.8865. val 129장 중 101장이 학습 프레임 5프레임 이내 | MEASURED, 단일 실행 | `results/carla/` |
 | 2026-12-08 | P4 | CULane 라벨·리스트·비공식 평가 코드 준비 | 이미지 없음 → 평가 안 함 | PLANNED | `docs/culane_plan.md` |
 | 2026-12-09 | P2-T1-seed | 누락했던 T1 seed 7·2026 (test 개봉 후, 규칙대로) | test Dice 3 seed 0.7860 ± 0.0043, FN 0.0865 ± 0.0118. 판정 변화 없음 | MEASURED | `results/runs/T1_s*` |
+| 2026-12-09 | POST-HOC | 기존 test 예측을 날짜 폴더(0530/0531/0601)별 재집계 | L1의 Dice 우위는 test 0531 폴더에서만(+0.0053), 0601에서는 −0.0192, FN은 전 폴더에서 증가. E1은 전 폴더 FN 감소. 판정 변화 없음 | MEASURED, 사후 분석 | `results/posthoc_by_folder.md`, `docs/posthoc_by_folder.md` |
