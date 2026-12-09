@@ -1,5 +1,7 @@
 # Lane Segmentation Challenge 재현 프로젝트
 
+> 다음 단계: 이 재현 코드를 TuSimple 표준 벤치마크(공식 Accuracy·FP·FN), 원인 분리 실험, 배포 측정으로 확장한 [lane-detection-benchmark](../lane-detection-benchmark/README.md)
+
 ## 프로젝트 배경
 
 학부 자동차 인공지능 수업에서 딥러닝과 차선 분할을 처음 경험했고, Coursera 학습 이후 Kaggle `Lane Segmentation Challenge`에 참가했다. 당시 기록한 Public Score `0.69166`은 과거 대회 결과이며, 이번 구현의 성능으로 간주하지 않는다.

@@ -58,7 +58,7 @@ ISO 26262와 V-Model의 기초, 요구사항 관리, 추적성, Verification/Val
 
 **포트폴리오 역량:** LKAS는 제어 · Lane Segmentation은 인지 AI · Automotive Software Engineering은 자동차 SW 개발 프로세스 이해를 보여줍니다.
 
-정리 문서: [Automotive Software Engineering 학습 및 적용](docs/automotive-software-engineering.md) · [Lane Segmentation](lane-segmentation/README.md) · [LKAS 요구사항·시험 추적성](lkas-control-mini-car/docs/requirements-and-traceability.md)
+정리 문서: [Automotive Software Engineering 학습 및 적용](docs/automotive-software-engineering.md) · [Lane Segmentation](lane-segmentation/README.md) · [Lane Detection Benchmark (TuSimple 고도화)](lane-detection-benchmark/README.md) · [LKAS 요구사항·시험 추적성](lkas-control-mini-car/docs/requirements-and-traceability.md)
 
 ## Learning Roadmap
 
