@@ -1,0 +1,8 @@
+id: baseline_kaggle
+seeded: false
+seed: 42
+model: unet
+image_size: [288, 512]
+checkpoint: experiments/baseline_kaggle/best.pt
+selection_split: sel0601
+requires_decisions: false

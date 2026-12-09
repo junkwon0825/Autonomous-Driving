@@ -1,0 +1,12 @@
+id: E1
+seed: 2026
+model: resnet34
+loss: bce
+image_size:
+- 288
+- 512
+batch_size: 2
+learning_rate: 0.001
+weight_decay: 0.0001
+epochs: 15
+early_stopping_patience: 4

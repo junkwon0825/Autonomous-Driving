@@ -1,0 +1,19 @@
+test B0
+test T1
+test E1
+test L1
+test L2
+test S1
+test M1
+train B0 7
+select B0 7
+train E1 7
+select E1 7
+train L1 7
+select L1 7
+train B0 2026
+select B0 2026
+train E1 2026
+select E1 2026
+train L1 2026
+select L1 2026

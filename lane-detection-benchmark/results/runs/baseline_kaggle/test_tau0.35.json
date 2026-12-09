@@ -1,0 +1,30 @@
+{
+  "run": "baseline_kaggle",
+  "git": {
+    "commit": "c5437667b7ce8e36a67aeec11a65165d9e0f144d",
+    "dirty_code": ""
+  },
+  "checkpoint_sha256": "f5570f0c56689178d02285774884f0edfd05aaf48de75f8969300b9652afd16e",
+  "dice": {
+    "tau": 0.35,
+    "n": 2782,
+    "mean_dice": 0.7613375285062075,
+    "global_dice": 0.7581264974554801,
+    "global_precision": 0.7742359851139021,
+    "global_recall": 0.7426737241113858,
+    "empty_predictions": 0,
+    "empty_gt": 0
+  },
+  "tta": false,
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "dice_excluding_7": {
+    "tau": 0.35,
+    "n": 2775,
+    "mean_dice": 0.7612508109905671,
+    "global_dice": 0.7580442102634992,
+    "global_precision": 0.7742078430318251,
+    "global_recall": 0.7425416920021329,
+    "empty_predictions": 0,
+    "empty_gt": 0
+  }
+}
