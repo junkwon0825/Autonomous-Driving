@@ -11,3 +11,4 @@
 - 00:30 [deep-reasoner] 결과 해석·최종 결론(docs/conclusions.md) 위임
 - 00:50 [verifier] README·DECK_SUMMARY·conclusions·비교표 수치 독립 검증 위임
 - 01:10 [main] 검증 지적 반영. 참고: verifier의 --help 실행으로 일부 스크립트가 실제 실행됨(결과 파일은 HEAD와 동일)
+- 2026-12-09 [main] Phase 4 시작: 정션·pip install -e·pytest 39 통과, CULane test 압축 해제 시작. predict_culane.py·culane_predict.py·좌표 단위 테스트 작성(위임 없음: 소규모 직접 작업)
