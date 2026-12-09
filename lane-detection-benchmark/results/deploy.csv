@@ -1,0 +1,16 @@
+model,backend,scope,mean_ms,p95_ms,fps,parameters,onnx_mb
+B0_s42,pytorch_fp32,device,6.90,7.02,144.9,7763041,31.1
+B0_s42,pytorch_fp32,host,7.87,11.01,127.0,7763041,31.1
+B0_s42,pytorch_fp16_autocast,device,5.24,6.83,190.7,7763041,31.1
+B0_s42,pytorch_fp16_autocast,host,5.47,7.15,182.9,7763041,31.1
+B0_s42,ort_CUDAExecutionProvider,host,7.37,8.30,135.7,7763041,31.1
+E1_s42,pytorch_fp32,device,7.53,11.56,132.8,24436369,97.7
+E1_s42,pytorch_fp32,host,7.75,11.45,129.0,24436369,97.7
+E1_s42,pytorch_fp16_autocast,device,8.04,9.76,124.4,24436369,97.7
+E1_s42,pytorch_fp16_autocast,host,8.53,10.14,117.2,24436369,97.7
+E1_s42,ort_CUDAExecutionProvider,host,6.08,6.43,164.4,24436369,97.7
+M1_s42,pytorch_fp32,device,7.96,9.36,125.7,6628945,26.5
+M1_s42,pytorch_fp32,host,9.14,12.36,109.5,6628945,26.5
+M1_s42,pytorch_fp16_autocast,device,11.48,15.93,87.1,6628945,26.5
+M1_s42,pytorch_fp16_autocast,host,12.16,16.64,82.3,6628945,26.5
+M1_s42,ort_CUDAExecutionProvider,host,5.12,6.75,195.3,6628945,26.5

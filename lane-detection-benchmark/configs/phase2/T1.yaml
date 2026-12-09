@@ -1,0 +1,6 @@
+id: T1
+seed: 42
+model: unet
+image_size: [288, 512]
+tta: true
+checkpoint: experiments/B0_s{seed}/best.pt

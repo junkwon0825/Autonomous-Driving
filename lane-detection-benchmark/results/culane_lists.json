@@ -1,0 +1,88 @@
+{
+  "lists": {
+    "train": {
+      "images": 88880,
+      "drivers": {
+        "driver_23_30frame": 52857,
+        "driver_161_90frame": 18233,
+        "driver_182_30frame": 17790
+      }
+    },
+    "train_gt": {
+      "images": 88880,
+      "drivers": {
+        "driver_23_30frame": 52857,
+        "driver_161_90frame": 18233,
+        "driver_182_30frame": 17790
+      }
+    },
+    "val": {
+      "images": 9675,
+      "drivers": {
+        "driver_23_30frame": 9675
+      }
+    },
+    "val_gt": {
+      "images": 9675,
+      "drivers": {
+        "driver_23_30frame": 9675
+      }
+    },
+    "test": {
+      "images": 34680,
+      "drivers": {
+        "driver_100_30frame": 17702,
+        "driver_193_90frame": 13621,
+        "driver_37_30frame": 3357
+      }
+    }
+  },
+  "categories": {
+    "normal": {
+      "file": "test0_normal.txt",
+      "images": 9621,
+      "in_test": 9621
+    },
+    "crowded": {
+      "file": "test1_crowd.txt",
+      "images": 8113,
+      "in_test": 8113
+    },
+    "dazzle_light": {
+      "file": "test2_hlight.txt",
+      "images": 486,
+      "in_test": 486
+    },
+    "shadow": {
+      "file": "test3_shadow.txt",
+      "images": 930,
+      "in_test": 930
+    },
+    "no_line": {
+      "file": "test4_noline.txt",
+      "images": 4067,
+      "in_test": 4067
+    },
+    "arrow": {
+      "file": "test5_arrow.txt",
+      "images": 890,
+      "in_test": 890
+    },
+    "curve": {
+      "file": "test6_curve.txt",
+      "images": 422,
+      "in_test": 422
+    },
+    "crossroad": {
+      "file": "test7_cross.txt",
+      "images": 3122,
+      "in_test": 3122
+    },
+    "night": {
+      "file": "test8_night.txt",
+      "images": 7029,
+      "in_test": 7029
+    }
+  },
+  "category_sum": 34680
+}

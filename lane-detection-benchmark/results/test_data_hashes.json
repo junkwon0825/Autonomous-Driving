@@ -1,0 +1,9 @@
+{
+  "test_csv_sha256": "9e8cb35ff35c2d41282b8c2ae68a7b2e6efe9177f734ec5d9a487943babdaa9d",
+  "test_masks_count": 2782,
+  "test_masks_digest": "fe9f712365a43576f9f2e1878ba54c932a6ecde9bd96436e6260787db1063f2a",
+  "digest_definition": "sha256 over (file name + sha256 bytes) in name order",
+  "test_label_json_sha256": {
+    "data/tusimple/test_label.json": "1a28ce30011e9e52b7ed738bf720c4171049b2fcc3655a141acd65a1ae60b957"
+  }
+}

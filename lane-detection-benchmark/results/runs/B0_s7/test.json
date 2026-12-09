@@ -1,0 +1,55 @@
+{
+  "run": "B0_s7",
+  "git": {
+    "commit": "7c50388ef31a2df1675a034c525e49736a6605c5",
+    "dirty_code": ""
+  },
+  "checkpoint_sha256": "5993682a644214ec01a90c736e9e86eca3e44455720cbc2d695a80aee9bee2ce",
+  "dice": {
+    "tau": 0.35,
+    "n": 2782,
+    "mean_dice": 0.7873376313049056,
+    "global_dice": 0.785386086520657,
+    "global_precision": 0.7667583320280508,
+    "global_recall": 0.8049414684832695,
+    "empty_predictions": 0,
+    "empty_gt": 0
+  },
+  "tta": false,
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "dice_excluding_7": {
+    "tau": 0.35,
+    "n": 2775,
+    "mean_dice": 0.7872832934990828,
+    "global_dice": 0.7853386773976578,
+    "global_precision": 0.7667308081849769,
+    "global_recall": 0.8048722040888058,
+    "empty_predictions": 0,
+    "empty_gt": 0
+  },
+  "postprocess": {
+    "threshold": 0.4,
+    "gate": 40.0,
+    "min_points": 8,
+    "band": 2
+  },
+  "tusimple": {
+    "accuracy": 0.9447874944370211,
+    "fp": 0.0756410256410256,
+    "fn": 0.07455667385573939,
+    "f1": 0.9249008324287901
+  },
+  "tusimple_excluding_7": {
+    "accuracy": 0.9447833547833491,
+    "fp": 0.07562162162162157,
+    "fn": 0.07462462462462473,
+    "f1": 0.9248766081916505
+  },
+  "run_time_ms": {
+    "mean": 54.02371613953214,
+    "p95": 71.5888000151608,
+    "max": 82.44100003503263,
+    "over_200ms": 0,
+    "scope": "image open -> postprocess done, batch 1, FP32"
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "torch": "2.11.0+cu128",
+  "onnxruntime": "1.32.0",
+  "input": [
+    1,
+    3,
+    288,
+    512
+  ],
+  "warmup": 50,
+  "runs": 200,
+  "models": {
+    "B0_s42": {
+      "parameters": 7763041,
+      "state_dict_mb_fp32": 31.07586,
+      "pytorch_fp32": {
+        "device": {
+          "mean_ms": 7.101259497576393,
+          "p95_ms": 7.7421099500497785,
+          "fps_from_mean": 140.82008978003023
+        },
+        "host": {
+          "mean_ms": 7.81704699882539,
+          "p95_ms": 9.972585001378318,
+          "fps_from_mean": 127.92554530505735
+        }
+      },
+      "pytorch_fp16_autocast": {
+        "device": {
+          "mean_ms": 5.2242744993418455,
+          "p95_ms": 6.55299000791274,
+          "fps_from_mean": 191.41413800633563
+        },
+        "host": {
+          "mean_ms": 5.489931499178056,
+          "p95_ms": 6.971744995098561,
+          "fps_from_mean": 182.1516352525926
+        }
+      },
+      "onnx_mb": 31.051203,
+      "ort_CUDAExecutionProvider": {
+        "error": "fell back to CPUExecutionProvider"
+      },
+      "ort_CPUExecutionProvider": {
+        "max_abs_logit_diff": 0.007851600646972656,
+        "pixels_with_different_sign": 2,
+        "samples": 20
+      }
+    },
+    "E1_s42": {
+      "parameters": 24436369,
+      "state_dict_mb_fp32": 97.821876,
+      "pytorch_fp32": {
+        "device": {
+          "mean_ms": 7.981352499045897,
+          "p95_ms": 11.641219988814555,
+          "fps_from_mean": 125.29204794795638
+        },
+        "host": {
+          "mean_ms": 8.933465498848818,
+          "p95_ms": 11.962489990401082,
+          "fps_from_mean": 111.93864241473388
+        }
+      },
+      "pytorch_fp16_autocast": {
+        "device": {
+          "mean_ms": 9.954116998997051,
+          "p95_ms": 15.357159994891845,
+          "fps_from_mean": 100.46094496385336
+        },
+        "host": {
+          "mean_ms": 11.0193170022103,
+          "p95_ms": 15.871220012195408,
+          "fps_from_mean": 90.74972612181098
+        }
+      },
+      "onnx_mb": 97.743779,
+      "ort_CUDAExecutionProvider": {
+        "error": "fell back to CPUExecutionProvider"
+      },
+      "ort_CPUExecutionProvider": {
+        "max_abs_logit_diff": 0.03200054168701172,
+        "pixels_with_different_sign": 8,
+        "samples": 20
+      }
+    },
+    "M1_s42": {
+      "parameters": 6628945,
+      "state_dict_mb_fp32": 26.66066,
+      "pytorch_fp32": {
+        "device": {
+          "mean_ms": 9.65092750149779,
+          "p95_ms": 12.390284991124645,
+          "fps_from_mean": 103.61698394737743
+        },
+        "host": {
+          "mean_ms": 10.372858499758877,
+          "p95_ms": 12.767335007083602,
+          "fps_from_mean": 96.40544118318452
+        }
+      },
+      "pytorch_fp16_autocast": {
+        "device": {
+          "mean_ms": 10.768154000397772,
+          "p95_ms": 15.67833997251,
+          "fps_from_mean": 92.86642816986648
+        },
+        "host": {
+          "mean_ms": 12.392399501113687,
+          "p95_ms": 17.048760020406913,
+          "fps_from_mean": 80.69462253134525
+        }
+      },
+      "onnx_mb": 26.501876,
+      "ort_CUDAExecutionProvider": {
+        "error": "fell back to CPUExecutionProvider"
+      },
+      "ort_CPUExecutionProvider": {
+        "max_abs_logit_diff": 0.02617931365966797,
+        "pixels_with_different_sign": 15,
+        "samples": 20
+      }
+    }
+  }
+}

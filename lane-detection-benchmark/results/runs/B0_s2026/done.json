@@ -1,0 +1,22 @@
+{
+  "command": "C:\\projects\\lane-detection-benchmark\\scripts\\run.py train --config configs/phase2/B0.yaml --seed 2026",
+  "seed": 2026,
+  "git": {
+    "commit": "836790d9eb7cf0f390bb774079e000caff38e445",
+    "dirty_code": ""
+  },
+  "data_sha256": {
+    "train": "2d62765c577f60b85fdb395e3f06952c3dfbdc067344e4150d996a1a87843355",
+    "sel": "06674050f8c14da166ace4179ee9d70ca64e385a0f4206a93cde14f799f826f2"
+  },
+  "archive_sha256": "22f5aeb5cd174da84ad96592a177a3fbb78db64d1b356f32befa795871eb1441",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "torch": "2.11.0+cu128",
+  "parameters": 7763041,
+  "best_epoch": 9,
+  "best_val_loss": 0.04506213437536909,
+  "epochs_run": 13,
+  "train_seconds": 1307.9160816000076,
+  "peak_vram_mb": 910.72314453125,
+  "checkpoint_sha256": "07b66fd5897026182307f2ec0fb82ddd5a3a2ad696923da7c5ce184157beccc4"
+}

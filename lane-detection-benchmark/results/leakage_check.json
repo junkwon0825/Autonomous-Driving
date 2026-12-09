@@ -1,0 +1,120 @@
+{
+  "failed": [],
+  "checks": {
+    "L1_counts": {
+      "value": {
+        "train": 3268,
+        "sel": 358,
+        "test": 2782
+      },
+      "pass": true
+    },
+    "L2_path_overlap_train_sel": {
+      "value": 0,
+      "pass": true
+    },
+    "L3_groups": {
+      "value": {
+        "train": [
+          "0313",
+          "0601"
+        ],
+        "sel": [
+          "0531"
+        ]
+      },
+      "pass": true
+    },
+    "L4_md5_train_sel": {
+      "value": 0,
+      "pass": true
+    },
+    "L4_md5_train_test": {
+      "value": 0,
+      "pass": true
+    },
+    "L4_md5_sel_test": {
+      "value": 7,
+      "pass": true
+    },
+    "L4_test_images_identical_to_sel": {
+      "value": [
+        "clips/0530/1492627478052569489_0/20.jpg",
+        "clips/0530/1492628365714746456_0/20.jpg",
+        "clips/0530/1492628919380871291_0/20.jpg",
+        "clips/0530/1492636334419830084_0/20.jpg",
+        "clips/0530/1492636457679073181_0/20.jpg",
+        "clips/0530/1492721509343139518_0/20.jpg",
+        "clips/0530/1492723148188631619_0/20.jpg"
+      ],
+      "pass": null
+    },
+    "L5_clipnumber_train_sel": {
+      "value": 0,
+      "pass": true
+    },
+    "L5_clipnumber_train_test": {
+      "value": 0,
+      "pass": true
+    },
+    "L5_clipnumber_sel_test": {
+      "value": 7,
+      "pass": true
+    },
+    "L6_gap_test0601_to_train0601": {
+      "value": {
+        "n": 819,
+        "min_s": 1.990848916,
+        "within_1.5s": 0,
+        "within_3s": 811,
+        "within_10s": 819
+      },
+      "pass": null
+    },
+    "L6_gap_test_to_sel": {
+      "value": {
+        "n": 2782,
+        "min_s": 0.0,
+        "within_1.5s": 340,
+        "within_3s": 571,
+        "within_10s": 1028
+      },
+      "pass": null
+    },
+    "L6_gap_sel_to_test": {
+      "value": {
+        "n": 358,
+        "min_s": 0.0,
+        "within_1.5s": 214,
+        "within_3s": 269,
+        "within_10s": 325
+      },
+      "pass": null
+    },
+    "L6_gap_train_to_sel": {
+      "value": {
+        "n": 410,
+        "min_s": 2473.473550806,
+        "within_1.5s": 0,
+        "within_3s": 0,
+        "within_10s": 0
+      },
+      "pass": null
+    },
+    "L7_ahash_le4_images_with_train_neighbor": {
+      "value": {
+        "sel": 146,
+        "test": 1419
+      },
+      "pass": null
+    },
+    "L8_filename_collision_trainsel_vs_test": {
+      "value": 0,
+      "pass": true
+    },
+    "L10_test_paths_in_train_or_sel": {
+      "value": 0,
+      "pass": true
+    }
+  }
+}

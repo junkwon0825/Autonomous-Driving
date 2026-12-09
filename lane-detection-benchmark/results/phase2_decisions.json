@@ -1,0 +1,45 @@
+{
+  "candidates_sel0531": {
+    "B0": {
+      "mean_dice": 0.7682271525094848,
+      "parameters": 7763041,
+      "tta": false
+    },
+    "E1": {
+      "mean_dice": 0.7671023173949281,
+      "parameters": 24436369,
+      "tta": false
+    },
+    "L1": {
+      "mean_dice": 0.7757021909098525,
+      "parameters": 7763041,
+      "tta": false
+    },
+    "L2": {
+      "mean_dice": 0.7754402812342824,
+      "parameters": 7763041,
+      "tta": false
+    },
+    "S1": {
+      "mean_dice": 0.7648273539630024,
+      "parameters": 7763041,
+      "tta": false
+    },
+    "T1": {
+      "mean_dice": 0.7636186832784396,
+      "parameters": 7763041,
+      "tta": true
+    }
+  },
+  "best": "L1",
+  "repeat_targets": [
+    "B0",
+    "E1",
+    "L1"
+  ],
+  "repeat_seeds": [
+    7,
+    2026
+  ],
+  "run_C1": false
+}
