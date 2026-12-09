@@ -24,3 +24,4 @@
 | 2026-12-08 | P4 | CULane 라벨·리스트·비공식 평가 코드 준비 | 이미지 없음 → 평가 안 함 | PLANNED | `docs/culane_plan.md` |
 | 2026-12-09 | P2-T1-seed | 누락했던 T1 seed 7·2026 (test 개봉 후, 규칙대로) | test Dice 3 seed 0.7860 ± 0.0043, FN 0.0865 ± 0.0118. 판정 변화 없음 | MEASURED | `results/runs/T1_s*` |
 | 2026-12-09 | POST-HOC | 기존 test 예측을 날짜 폴더(0530/0531/0601)별 재집계 | L1의 Dice 우위는 test 0531 폴더에서만(+0.0053), 0601에서는 −0.0192, FN은 전 폴더에서 증가. E1은 전 폴더 FN 감소. 판정 변화 없음 | MEASURED, 사후 분석 | `results/posthoc_by_folder.md`, `docs/posthoc_by_folder.md` |
+| 2026-12-09 | P3-kaggle | Kaggle 업로드용 자기완결형 CARLA 노트북(영문, 저장소 코드 의존 없음) | 합성 데이터로 CPU 끝까지 실행 확인(파라미터 7,763,107, 기존 모델과 동일 구조). 실제 Kaggle 실행·공개는 아직 | MEASURED(실행 확인만) | `notebooks/carla_lane_kaggle.ipynb` |
