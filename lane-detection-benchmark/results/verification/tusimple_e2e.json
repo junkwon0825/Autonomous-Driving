@@ -10,5 +10,45 @@
     "path_under_test": "predict_culane.CulaneTest 전처리 -> predict_culane.infer(mode P) -> predict_culane.lut -> tusimple.mask_to_lanes. TuSimple은 1280x720(16:9)이므로 패딩 높이 0",
     "not_covered": "CULane 좌표 역변환(lanes_to_culane_text)과 h_samples 260..710 고정은 CULane 전용이라 이 검사에 들어가지 않는다"
   },
-  "status": "not run"
+  "status": "done",
+  "result": {
+    "verdict": "일치",
+    "grade": "MEASURED, 단일 실행",
+    "images": 2782,
+    "measured": {
+      "accuracy": 0.9417364177878135,
+      "fp": 0.0890786005271986,
+      "fn": 0.07566498921639118,
+      "f1": 0.9175791861008388
+    },
+    "reference": {
+      "accuracy": 0.9417401620964643,
+      "fp": 0.08898873711957818,
+      "fn": 0.07566498921639118,
+      "f1": 0.9176247747706607
+    },
+    "delta": {
+      "accuracy": -3.744308650799333e-06,
+      "fp": 8.986340762041911e-05,
+      "fn": 0.0,
+      "f1": -4.558866982196097e-05
+    },
+    "batch_size": 16,
+    "images_with_identical_lanes_to_existing_test_pred": 2274,
+    "images_with_identical_lanes_at_batch_1": 2782,
+    "mean_dice": 0.7865892239175208,
+    "mean_dice_reference": 0.7865888938878839,
+    "checkpoint_sha256": "d8d2a0b1045452a83dd6ddecf603bc2fba8e19eff2724bbe8a1e323e0c833de7",
+    "postprocess": {
+      "threshold": 0.3,
+      "gate": 30.0,
+      "min_points": 8,
+      "band": 1
+    },
+    "tau_dice": 0.4,
+    "predict_code_sha256": "f5eb24365641ecdd9f60c406a7911262c448aaa5736bd6e23ac60c759db68f16",
+    "predict_code_matches_culane_run": true,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "torch": "2.11.0+cu128"
+  }
 }
