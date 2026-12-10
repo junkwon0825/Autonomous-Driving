@@ -43,10 +43,10 @@ Kaggle Dice만 있던 모델을 TuSimple Accuracy/FP/FN으로 평가했다. 논�
 - 경로: `notebooks/carla_lane.ipynb`, `results/carla/val.json`, `split.json`
 - 수치: DiceMulti 0.9238, 차선 평균 0.8865, val 101/129장이 학습 프레임 5프레임 이내 (MEASURED, 단일 실행)
 
-### C2. CULane은 준비까지만
-라벨·목록·평가 코드(비공식 재구현)를 준비했고, 이미지를 받으면 평가한다.
-- 경로: `docs/culane_plan.md`, `results/culane_lists.json`
-- 수치: test 목록 34,680장, 9개 범주 (MEASURED) · 성능 수치 없음 (PLANNED)
+### C2. CULane zero-shot: 다른 도로에서는 대부분 놓친다
+TuSimple로만 학습한 모델을 CULane에 그대로 적용하면 두 모델 모두 Recall이 매우 낮고 야간은 거의 검출하지 못한다. TuSimple에서 FN이 낮았던 E1이 여기서는 B0보다 낮았다(seed 3개, 간격은 좁다).
+- 경로: `results/culane/summary.md`, `docs/culane_results.md`, `docs/culane_preregistration.md`
+- 수치(MEASURED, seed 3개, 비공식 F1): 전체 F1 B0 0.1547 ± 0.0333, E1 0.0886 ± 0.0252. normal B0 0.3016, E1 0.1869. night B0 0.0023, E1 0.0016. test 34,680장
 
 ## 섹션 D. 배포
 

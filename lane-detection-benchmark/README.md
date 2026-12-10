@@ -80,7 +80,14 @@ val DiceMulti 0.9238 (배경 포함), 차선 두 클래스 평균 0.8865. **주�
 
 ### 4.6 CULane
 
-라벨·목록·평가 코드(비공식 재구현)만 준비. 이미지가 없어 **평가하지 않았다(PLANNED)**. [docs/culane_plan.md](docs/culane_plan.md)
+TuSimple로만 학습한 B0·E1을 CULane test 34,680장에 **추가 학습 없이** 평가했다. 규칙은 결과를 보기 전에 [docs/culane_preregistration.md](docs/culane_preregistration.md)에 고정. F1은 **비공식 Python 재구현**이라 논문 수치와 직접 비교하지 않는다.
+
+| 모델 (seed 3개) | 전체 F1 | Precision | Recall | normal F1 | night F1 |
+|---|---:|---:|---:|---:|---:|
+| B0 | 0.1547 ± 0.0333 | 0.3295 ± 0.0378 | 0.1035 ± 0.0302 | 0.3016 ± 0.0532 | 0.0023 ± 0.0014 |
+| E1 | 0.0886 ± 0.0252 | 0.1945 ± 0.0610 | 0.0575 ± 0.0162 | 0.1869 ± 0.0410 | 0.0016 ± 0.0008 |
+
+**두 모델 모두 CULane에서는 대부분의 차선을 놓쳤다.** 사전 등록 규칙상 「E1이 낮음」이지만 E1 최고와 B0 최저의 간격은 0.0063이다. 범주별 표 [results/culane/summary.md](results/culane/summary.md), 해석과 점검 [docs/culane_results.md](docs/culane_results.md).
 
 ## 5. 실패 분석
 
@@ -104,6 +111,7 @@ val DiceMulti 0.9238 (배경 포함), 차선 두 클래스 평균 0.8865. **주�
 - M1은 best epoch가 상한(15)과 같아 수렴 전에 멈췄을 수 있다.
 - E1은 구조·사전학습·정규화를 함께 바꾼 비교다. 사전학습만 분리한 E0 비교는 0531에서만 했고 차이 불명이다.
 - 모든 지연 측정은 노트북 GPU 한 대, 한 번의 세션이다.
+- CULane F1은 공식 C++ 도구로 확인하지 않았다.
 
 ## 7. 재현
 
@@ -138,6 +146,12 @@ $PY scripts/run_carla.py           # CARLA
 $PY scripts/make_carla_notebook.py # CARLA 노트북 생성·실행
 $PY scripts/run.py train --config configs/phase2/E0.yaml   # E0 (0531 비교만)
 $PY scripts/failure_overlays.py make    # 블라인드 overlay (태그 작성 후 count)
+# Phase 4 CULane (data/culane/ 에 test 아카이브 3개와 w16 test 마스크)
+$PY scripts/check_culane_data.py
+$PY scripts/predict_culane.py --run B0_s42 --mode P   # B0·E1 × seed 42·7·2026, 민감도는 B0_s42 --mode S
+$PY scripts/evaluate_culane.py --gt-root data/culane --pred-root experiments/culane_pred/B0_s42_P --output results/culane/B0_s42_P_eval.json
+$PY scripts/aggregate_culane.py --eval results/culane/B0_s42_P_eval.json --pred-dir experiments/culane_pred/B0_s42_P --output results/culane/B0_s42_P.json
+PYTHONIOENCODING=utf-8 $PY scripts/summarize_culane.py
 # Phase 1 baseline: configs/phase2/baseline_kaggle.yaml 로 select -> test, test --fixed-tau 0.35
 ```
 
