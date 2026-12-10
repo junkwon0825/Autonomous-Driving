@@ -111,3 +111,5 @@ Phase 0~3·5의 작업은 별도 저장소에서 한 뒤 이력을 보존해 이
 - 본인: 목표와 계획([PLAN.md](PLAN.md)), 실행 지시서([process/](process/))의 작업 규칙, 승인(다운로드·push·병합·공개).
 - AI 코딩 에이전트(Claude Code): 코드 작성과 실행, 문서 초안. 세부 판정 기준의 초안([preregistration.md](preregistration.md))과 개봉 전 점검, 수치 검증도 역할을 나눈 에이전트가 했다. 위임 내역은 [process/progress_log.md](process/progress_log.md)에 있다.
 - 따라서 「독립 검증」은 작성에 참여하지 않은 에이전트의 검증이지 외부 사람의 검토가 아니다. 사람 검토가 필요한 항목(실패 태그 72장)은 남아 있다.
+
+발표 자료: [deck/lane_segmentation_deck.pdf](deck/lane_segmentation_deck.pdf) (2026-12-10 최종본, PR #6).
