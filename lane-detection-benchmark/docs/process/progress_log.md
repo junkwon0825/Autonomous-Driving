@@ -18,3 +18,5 @@
 - 2026-12-10 [verifier] 커밋·push 전 CULane 수치·판정·문서 과장·커밋 대상 독립 검증 위임
 - 2026-12-10 [main] 마무리 작업 시작(final/wrapup): pytest 43 passed, V1·V2 판정 기준을 실행 전에 results/verification/에 기록(지시서에 정해진 기준이라 위임 없음)
 - 2026-12-10 [main] V1 실행(배치 16 판정 + 배치 1 진단): 「일치」(위임 없음: 직접 실행)
+- 2026-12-10 [main] V2 실행: 「일치」(최대 |ΔF1| 0.0013). 31장 처리 확인(위임 없음)
+- 2026-12-10 [deep-reasoner] docs/conclusions.md에 CULane·검증(V1·V2) 절과 최종 결론 갱신 작성 위임
