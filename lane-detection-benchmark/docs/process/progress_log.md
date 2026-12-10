@@ -16,3 +16,11 @@
 - 2026-12-10 [main] 재부팅 후 재개: E1_s7_P 34,680개 완전성·해시 확인 → 재사용해 채점·집계, E1_s2026_P 실행, summarize_culane.py로 summary.md 생성
 - 2026-12-10 [deep-reasoner] 낮은 F1의 버그 여부 점검 + H1·H2 판정·docs/culane_results.md 작성 위임
 - 2026-12-10 [verifier] 커밋·push 전 CULane 수치·판정·문서 과장·커밋 대상 독립 검증 위임
+- 2026-12-10 [main] 마무리 작업 시작(final/wrapup): pytest 43 passed, V1·V2 판정 기준을 실행 전에 results/verification/에 기록(지시서에 정해진 기준이라 위임 없음)
+- 2026-12-10 [main] V1 실행(배치 16 판정 + 배치 1 진단): 「일치」(위임 없음: 직접 실행)
+- 2026-12-10 [main] V2 실행: 「일치」(최대 |ΔF1| 0.0013). 31장 처리 확인(위임 없음)
+- 2026-12-10 [deep-reasoner] docs/conclusions.md에 CULane·검증(V1·V2) 절과 최종 결론 갱신 작성 위임
+- 2026-12-10 [main] D1 수치 대조(claims.json·verify_claims.py·test_claims.py)·EVIDENCE 생성. H2 간격 0.0063→0.0062 불일치 발견·문서 정정(위임 없음)
+- 2026-12-10 [verifier] push 전 V1·V2·claims·문서·커밋 대상 독립 검증 위임
+- 2026-12-10 [main] verifier 지적 6건 반영: 대조기에 라벨+값 패턴, V1 범위 문구, README 경고 목록, JOURNEY 표현
+- 2026-12-10 [main] FINAL_REPORT 작성, 최종 점검 후 final/wrapup push

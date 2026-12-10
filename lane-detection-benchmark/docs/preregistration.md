@@ -1,6 +1,6 @@
 # 사전 등록 (Pre-registration) — Phase 1·2·5 평가 설계
 
-> 작성 2026-12-08 (야간 무인 실행 중, deep-reasoner 역할) · 근거: `docs/OVERNIGHT_PROMPT.md` §2–§4, `docs/PLAN.md` §5, `docs/dataset_identity.md`, `docs/phase1_plan.md`, `src/lane_segmentation/*.py`, `scripts/*.py`, `third_party/tusimple/*`
+> 작성 2026-12-08 (야간 무인 실행 중, deep-reasoner 역할) · 근거: `docs/process/OVERNIGHT_PROMPT.md`(2026-12-10 폴더 이동, 경로만 수정) §2–§4, `docs/PLAN.md` §5, `docs/dataset_identity.md`, `docs/phase1_plan.md`, `src/lane_segmentation/*.py`, `scripts/*.py`, `third_party/tusimple/*`
 > **작성 시점에 어떤 학습·평가 결과도 보지 않았다.** `results/` 아래 파일은 열지 않았다. 이 문서를 작성하며 직접 확인한 것은 라벨 JSON의 `raw_file` 이름과 ZIP 안 이미지의 바이트 해시뿐이다(§8.1, 성능 수치 아님).
 > 이 문서는 **첫 학습·첫 평가 실행 전에 커밋**해야 한다. 커밋 후 수정은 맨 아래 「변경 기록」에 날짜·이유·수정 전 문장과 함께 남기고, **test를 본 뒤의 수정은 §6.3 목록에 해당하면 금지**다.
 > 표기: [확인] = 파일·코드로 직접 확인한 사실, [추론] = 확인한 사실에서 이끈 판단, [미확인] = 아직 확인하지 않은 것.

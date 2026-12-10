@@ -60,6 +60,12 @@ ISO 26262와 V-Model의 기초, 요구사항 관리, 추적성, Verification/Val
 
 정리 문서: [Automotive Software Engineering 학습 및 적용](docs/automotive-software-engineering.md) · [Lane Segmentation](lane-segmentation/README.md) · [Lane Detection Benchmark (TuSimple 고도화)](lane-detection-benchmark/README.md) · [LKAS 요구사항·시험 추적성](lkas-control-mini-car/docs/requirements-and-traceability.md)
 
+### 5. Lane Detection Benchmark (Perception)
+
+학부 Kaggle 차선 분할을 TuSimple 공식 지표로 다시 평가하고, 원인 분리 실험·CULane zero-shot 평가·배포 측정까지 확장했습니다. 사전에 정한 기준을 넘은 단일 변경은 없었고, TuSimple로만 학습한 모델은 CULane에서 대부분의 차선을 놓쳤습니다.
+
+프로젝트: [lane-detection-benchmark/](lane-detection-benchmark/README.md) · [고도화 과정 기록](lane-detection-benchmark/docs/JOURNEY.md)
+
 ## Learning Roadmap
 
 다음 순서로 실제 코드가 완성될 때마다 저장소에 추가합니다.
