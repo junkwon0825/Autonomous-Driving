@@ -1,0 +1,154 @@
+{
+  "run": "B0_s42_P",
+  "images": [
+    {
+      "name": "driver_100_30frame/05251517_0433.MP4/01650",
+      "gt_lanes": 3,
+      "pred_lanes": 1,
+      "pred": [
+        {
+          "y_range": [
+            422.8,
+            563.8
+          ],
+          "points": 12,
+          "points_with_gt_at_same_y": 12,
+          "median_gap_to_nearest_gt_px": 82.2
+        }
+      ]
+    },
+    {
+      "name": "driver_193_90frame/06051508_0710.MP4/04410",
+      "gt_lanes": 4,
+      "pred_lanes": 3,
+      "pred": [
+        {
+          "y_range": [
+            307.5,
+            461.2
+          ],
+          "points": 13,
+          "points_with_gt_at_same_y": 13,
+          "median_gap_to_nearest_gt_px": 13.6
+        },
+        {
+          "y_range": [
+            281.9,
+            512.5
+          ],
+          "points": 19,
+          "points_with_gt_at_same_y": 18,
+          "median_gap_to_nearest_gt_px": 2.7
+        },
+        {
+          "y_range": [
+            294.7,
+            512.5
+          ],
+          "points": 18,
+          "points_with_gt_at_same_y": 18,
+          "median_gap_to_nearest_gt_px": 29.7
+        }
+      ]
+    },
+    {
+      "name": "driver_100_30frame/05251947_0499.MP4/02910",
+      "gt_lanes": 4,
+      "pred_lanes": 1,
+      "pred": [
+        {
+          "y_range": [
+            410.0,
+            550.9
+          ],
+          "points": 12,
+          "points_with_gt_at_same_y": 12,
+          "median_gap_to_nearest_gt_px": 121.2
+        }
+      ]
+    },
+    {
+      "name": "driver_100_30frame/05251222_0385.MP4/02640",
+      "gt_lanes": 4,
+      "pred_lanes": 3,
+      "pred": [
+        {
+          "y_range": [
+            25.6,
+            179.4
+          ],
+          "points": 13,
+          "points_with_gt_at_same_y": 0,
+          "median_gap_to_nearest_gt_px": null
+        },
+        {
+          "y_range": [
+            320.3,
+            461.2
+          ],
+          "points": 12,
+          "points_with_gt_at_same_y": 12,
+          "median_gap_to_nearest_gt_px": 6.1
+        },
+        {
+          "y_range": [
+            320.3,
+            474.1
+          ],
+          "points": 13,
+          "points_with_gt_at_same_y": 13,
+          "median_gap_to_nearest_gt_px": 47.9
+        }
+      ]
+    },
+    {
+      "name": "driver_193_90frame/06051447_0703.MP4/01260",
+      "gt_lanes": 3,
+      "pred_lanes": 1,
+      "pred": [
+        {
+          "y_range": [
+            294.7,
+            563.8
+          ],
+          "points": 22,
+          "points_with_gt_at_same_y": 22,
+          "median_gap_to_nearest_gt_px": 88.3
+        }
+      ]
+    },
+    {
+      "name": "driver_193_90frame/06051722_0753.MP4/01710",
+      "gt_lanes": 4,
+      "pred_lanes": 1,
+      "pred": [
+        {
+          "y_range": [
+            281.9,
+            512.5
+          ],
+          "points": 19,
+          "points_with_gt_at_same_y": 19,
+          "median_gap_to_nearest_gt_px": 20.0
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "images": 6,
+    "gt_lanes": 22,
+    "pred_lanes": 10,
+    "pred_lanes_median_gap_px": [
+      82.2,
+      13.6,
+      2.7,
+      29.7,
+      121.2,
+      6.1,
+      47.9,
+      88.3,
+      20.0
+    ]
+  },
+  "note": "CULane 원본 해상도(1640x590) 기준 px. 오버레이 이미지는 커밋하지 않는다."
+}

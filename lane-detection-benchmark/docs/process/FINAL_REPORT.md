@@ -48,6 +48,7 @@
 5. JOURNEY 「작업 방식」은 지시서 문구보다 구체적으로 적었다. 세부 판정 기준 초안과 검증도 에이전트가 했다는 기록이 저장소에 있기 때문이다. **표현은 확인해 주기 바란다.**
 6. `preregistration.md`는 옮긴 파일의 경로 한 곳만 고치고 그렇게 표시했다. `process/` 안의 과거 문서 본문은 바꾸지 않았다.
 7. 좌표 변환 눈 확인(normal 6장)은 지시서에 적힌 사실로 옮겼다. 저장소에 산출물이 없어 이번 작업에서 검증하지 않았다.
+   - 후속(2026-12-10, 병합 전 대화 세션): 실행 주체를 「사용자」에서 「대화 세션의 Claude」로 바로잡고, 재현 스크립트 `scripts/diag_culane/visual_overlay.py`와 수치 `results/verification/culane_visual_check.json`을 추가했다.
 8. pip 설치는 하지 않았다. 내려받은 것은 CLRNet의 `culane_metric.py`와 `LICENSE`(커밋 `7269e9d`, Apache-2.0)다.
 
 ## 문서 변경 목록

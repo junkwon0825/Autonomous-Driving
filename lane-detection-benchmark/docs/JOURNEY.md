@@ -99,7 +99,7 @@ Phase 0~3·5의 작업은 별도 저장소에서 한 뒤 이력을 보존해 이
 | test 1회 개봉 | 선택 파일이 커밋돼야 test가 실행됨. 결과가 있으면 다시 돌지 않음 | `scripts/run.py` |
 | 개봉 전 점검 | 누수·판정 코드·예상 밖 결과를 별도 에이전트가 점검, 지적 반영 후 개봉 | [pre_unseal_check.md](pre_unseal_check.md), `836790d` |
 | 독립 검증 | 작업에 참여하지 않은 에이전트가 문서 수치를 원본 파일에서 다시 계산 | [verification.md](verification.md) |
-| 좌표 변환 눈 확인 | CULane normal 범주 6장에서 예측 좌표를 2026-12-10 대화에서 확인. 이미지는 라이선스 때문에 커밋하지 않아 저장소에 산출물이 없다 | — |
+| 좌표 변환 겹쳐 보기 | CULane normal 범주 6장에 GT·예측 차선을 겹쳐 그리고 가로 거리를 잼(2026-12-10, 대화 세션의 Claude가 실행). GT와 짝이 맞는 예측 차선은 3–20 px, 큰 거리(82–121 px)는 보닛 오검출. 이미지는 라이선스 때문에 커밋하지 않고 수치만 남김 | `scripts/diag_culane/visual_overlay.py`, `results/verification/culane_visual_check.json` |
 | V1 | CULane 예측 경로를 TuSimple에 적용해 기존 수치 재현. CULane 전용 패딩·좌표 역변환·h_samples는 범위 밖 | `results/verification/tusimple_e2e.json` |
 | V2 | CULane F1을 CLRNet 구현과 대조. 공식 C++ 도구는 아님 | `results/verification/culane_metric_crosscheck.md` |
 | 수치 대조 | `python scripts/verify_claims.py` (pytest에 연결) | `results/claims.json` |
