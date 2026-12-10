@@ -1,0 +1,457 @@
+{
+ "A_gt_vs_gt_tp_fp_fn": [
+  1570,
+  0,
+  0
+ ],
+ "B": {
+  "normal": {
+   "dice_gtline16_vs_w16": 0.9841,
+   "min": 0.9767,
+   "lane_count_equal_frac": 1.0
+  },
+  "crowded": {
+   "dice_gtline16_vs_w16": 0.9846,
+   "min": 0.9745,
+   "lane_count_equal_frac": 1.0
+  },
+  "dazzle_light": {
+   "dice_gtline16_vs_w16": 0.9853,
+   "min": 0.9799,
+   "lane_count_equal_frac": 1.0
+  },
+  "shadow": {
+   "dice_gtline16_vs_w16": 0.9502,
+   "min": 0.0,
+   "lane_count_equal_frac": 0.9666666666666667
+  },
+  "no_line": {
+   "dice_gtline16_vs_w16": 0.9827,
+   "min": 0.9695,
+   "lane_count_equal_frac": 1.0
+  },
+  "arrow": {
+   "dice_gtline16_vs_w16": 0.9848,
+   "min": 0.9787,
+   "lane_count_equal_frac": 1.0
+  },
+  "curve": {
+   "dice_gtline16_vs_w16": 0.9824,
+   "min": 0.9679,
+   "lane_count_equal_frac": 1.0
+  },
+  "crossroad": {
+   "dice_gtline16_vs_w16": 1.0,
+   "min": 1.0,
+   "lane_count_equal_frac": 1.0
+  },
+  "night": {
+   "dice_gtline16_vs_w16": 0.9859,
+   "min": 0.9753,
+   "lane_count_equal_frac": 1.0
+  }
+ },
+ "C": {
+  "B0_s42_P": {
+   "normal": {
+    "pred_lanes": 108,
+    "gt_lanes": 203,
+    "pts": 1553,
+    "median_signed_dx": 2.0,
+    "median_abs_dx": 10.3,
+    "frac_abs_dx_lt15": 0.598,
+    "pred_y_min_med": [
+     51.0,
+     397.0
+    ],
+    "gt_y_min_med": [
+     280.0,
+     430.0
+    ]
+   },
+   "crowded": {
+    "pred_lanes": 68,
+    "gt_lanes": 207,
+    "pts": 947,
+    "median_signed_dx": 1.6,
+    "median_abs_dx": 18.6,
+    "frac_abs_dx_lt15": 0.471,
+    "pred_y_min_med": [
+     231.0,
+     423.0
+    ],
+    "gt_y_min_med": [
+     270.0,
+     430.0
+    ]
+   },
+   "dazzle_light": {
+    "pred_lanes": 44,
+    "gt_lanes": 201,
+    "pts": 563,
+    "median_signed_dx": 6.6,
+    "median_abs_dx": 69.7,
+    "frac_abs_dx_lt15": 0.282,
+    "pred_y_min_med": [
+     0.0,
+     423.0
+    ],
+    "gt_y_min_med": [
+     270.0,
+     430.0
+    ]
+   },
+   "shadow": {
+    "pred_lanes": 39,
+    "gt_lanes": 182,
+    "pts": 429,
+    "median_signed_dx": -5.9,
+    "median_abs_dx": 58.2,
+    "frac_abs_dx_lt15": 0.184,
+    "pred_y_min_med": [
+     333.0,
+     461.0
+    ],
+    "gt_y_min_med": [
+     280.0,
+     440.0
+    ]
+   },
+   "no_line": {
+    "pred_lanes": 29,
+    "gt_lanes": 202,
+    "pts": 364,
+    "median_signed_dx": 15.0,
+    "median_abs_dx": 27.7,
+    "frac_abs_dx_lt15": 0.341,
+    "pred_y_min_med": [
+     269.0,
+     423.0
+    ],
+    "gt_y_min_med": [
+     270.0,
+     430.0
+    ]
+   },
+   "arrow": {
+    "pred_lanes": 92,
+    "gt_lanes": 211,
+    "pts": 1266,
+    "median_signed_dx": 3.9,
+    "median_abs_dx": 15.8,
+    "frac_abs_dx_lt15": 0.489,
+    "pred_y_min_med": [
+     269.0,
+     423.0
+    ],
+    "gt_y_min_med": [
+     270.0,
+     430.0
+    ]
+   },
+   "curve": {
+    "pred_lanes": 72,
+    "gt_lanes": 190,
+    "pts": 962,
+    "median_signed_dx": 2.9,
+    "median_abs_dx": 10.4,
+    "frac_abs_dx_lt15": 0.573,
+    "pred_y_min_med": [
+     0.0,
+     410.0
+    ],
+    "gt_y_min_med": [
+     270.0,
+     430.0
+    ]
+   },
+   "night": {
+    "pred_lanes": 11,
+    "gt_lanes": 174,
+    "pts": 111,
+    "median_signed_dx": -4.0,
+    "median_abs_dx": 23.1,
+    "frac_abs_dx_lt15": 0.459,
+    "pred_y_min_med": [
+     0.0,
+     436.0
+    ],
+    "gt_y_min_med": [
+     280.0,
+     440.0
+    ]
+   }
+  },
+  "E1_s42_P": {
+   "normal": {
+    "pred_lanes": 94,
+    "gt_lanes": 203,
+    "pts": 871,
+    "median_signed_dx": 1.2,
+    "median_abs_dx": 8.9,
+    "frac_abs_dx_lt15": 0.659,
+    "pred_y_min_med": [
+     13.0,
+     372.0
+    ],
+    "gt_y_min_med": [
+     280.0,
+     430.0
+    ]
+   },
+   "crowded": {
+    "pred_lanes": 58,
+    "gt_lanes": 207,
+    "pts": 413,
+    "median_signed_dx": -4.5,
+    "median_abs_dx": 18.7,
+    "frac_abs_dx_lt15": 0.45,
+    "pred_y_min_med": [
+     13.0,
+     295.0
+    ],
+    "gt_y_min_med": [
+     270.0,
+     430.0
+    ]
+   },
+   "dazzle_light": {
+    "pred_lanes": 49,
+    "gt_lanes": 201,
+    "pts": 212,
+    "median_signed_dx": -5.3,
+    "median_abs_dx": 29.0,
+    "frac_abs_dx_lt15": 0.292,
+    "pred_y_min_med": [
+     0.0,
+     167.0
+    ],
+    "gt_y_min_med": [
+     270.0,
+     430.0
+    ]
+   },
+   "shadow": {
+    "pred_lanes": 28,
+    "gt_lanes": 182,
+    "pts": 103,
+    "median_signed_dx": 11.9,
+    "median_abs_dx": 36.9,
+    "frac_abs_dx_lt15": 0.282,
+    "pred_y_min_med": [
+     13.0,
+     192.0
+    ],
+    "gt_y_min_med": [
+     280.0,
+     440.0
+    ]
+   },
+   "no_line": {
+    "pred_lanes": 42,
+    "gt_lanes": 202,
+    "pts": 208,
+    "median_signed_dx": -3.1,
+    "median_abs_dx": 23.9,
+    "frac_abs_dx_lt15": 0.37,
+    "pred_y_min_med": [
+     13.0,
+     192.0
+    ],
+    "gt_y_min_med": [
+     270.0,
+     430.0
+    ]
+   },
+   "arrow": {
+    "pred_lanes": 64,
+    "gt_lanes": 211,
+    "pts": 487,
+    "median_signed_dx": -1.9,
+    "median_abs_dx": 11.4,
+    "frac_abs_dx_lt15": 0.595,
+    "pred_y_min_med": [
+     13.0,
+     320.0
+    ],
+    "gt_y_min_med": [
+     270.0,
+     430.0
+    ]
+   },
+   "curve": {
+    "pred_lanes": 71,
+    "gt_lanes": 190,
+    "pts": 488,
+    "median_signed_dx": -0.1,
+    "median_abs_dx": 9.3,
+    "frac_abs_dx_lt15": 0.678,
+    "pred_y_min_med": [
+     0.0,
+     231.0
+    ],
+    "gt_y_min_med": [
+     270.0,
+     430.0
+    ]
+   },
+   "night": {
+    "pred_lanes": 34,
+    "gt_lanes": 174,
+    "pts": 64,
+    "median_signed_dx": 13.1,
+    "median_abs_dx": 31.7,
+    "frac_abs_dx_lt15": 0.219,
+    "pred_y_min_med": [
+     0.0,
+     154.0
+    ],
+    "gt_y_min_med": [
+     280.0,
+     440.0
+    ]
+   }
+  },
+  "B0_s42_S": {
+   "normal": {
+    "pred_lanes": 82,
+    "gt_lanes": 203,
+    "pts": 1119,
+    "median_signed_dx": 4.6,
+    "median_abs_dx": 7.6,
+    "frac_abs_dx_lt15": 0.718,
+    "pred_y_min_med": [
+     38.0,
+     397.0
+    ],
+    "gt_y_min_med": [
+     280.0,
+     430.0
+    ]
+   },
+   "crowded": {
+    "pred_lanes": 51,
+    "gt_lanes": 207,
+    "pts": 714,
+    "median_signed_dx": 5.8,
+    "median_abs_dx": 9.0,
+    "frac_abs_dx_lt15": 0.602,
+    "pred_y_min_med": [
+     77.0,
+     410.0
+    ],
+    "gt_y_min_med": [
+     270.0,
+     430.0
+    ]
+   },
+   "dazzle_light": {
+    "pred_lanes": 34,
+    "gt_lanes": 201,
+    "pts": 418,
+    "median_signed_dx": 5.9,
+    "median_abs_dx": 22.1,
+    "frac_abs_dx_lt15": 0.426,
+    "pred_y_min_med": [
+     115.0,
+     384.0
+    ],
+    "gt_y_min_med": [
+     270.0,
+     430.0
+    ]
+   },
+   "shadow": {
+    "pred_lanes": 14,
+    "gt_lanes": 182,
+    "pts": 130,
+    "median_signed_dx": 2.4,
+    "median_abs_dx": 7.3,
+    "frac_abs_dx_lt15": 0.562,
+    "pred_y_min_med": [
+     64.0,
+     423.0
+    ],
+    "gt_y_min_med": [
+     280.0,
+     440.0
+    ]
+   },
+   "no_line": {
+    "pred_lanes": 24,
+    "gt_lanes": 202,
+    "pts": 288,
+    "median_signed_dx": 15.2,
+    "median_abs_dx": 21.0,
+    "frac_abs_dx_lt15": 0.424,
+    "pred_y_min_med": [
+     243.0,
+     384.0
+    ],
+    "gt_y_min_med": [
+     270.0,
+     430.0
+    ]
+   },
+   "arrow": {
+    "pred_lanes": 68,
+    "gt_lanes": 211,
+    "pts": 965,
+    "median_signed_dx": 4.9,
+    "median_abs_dx": 15.9,
+    "frac_abs_dx_lt15": 0.487,
+    "pred_y_min_med": [
+     102.0,
+     397.0
+    ],
+    "gt_y_min_med": [
+     270.0,
+     430.0
+    ]
+   },
+   "curve": {
+    "pred_lanes": 56,
+    "gt_lanes": 190,
+    "pts": 770,
+    "median_signed_dx": 5.1,
+    "median_abs_dx": 8.4,
+    "frac_abs_dx_lt15": 0.695,
+    "pred_y_min_med": [
+     51.0,
+     397.0
+    ],
+    "gt_y_min_med": [
+     270.0,
+     430.0
+    ]
+   },
+   "night": {
+    "pred_lanes": 8,
+    "gt_lanes": 174,
+    "pts": 87,
+    "median_signed_dx": 5.4,
+    "median_abs_dx": 10.7,
+    "frac_abs_dx_lt15": 0.552,
+    "pred_y_min_med": [
+     13.0,
+     423.0
+    ],
+    "gt_y_min_med": [
+     280.0,
+     440.0
+    ]
+   }
+  }
+ },
+ "D_mean_rgb_0_255": {
+  "normal": 106.7,
+  "crowded": 106.2,
+  "dazzle_light": 103.2,
+  "shadow": 90.4,
+  "no_line": 101.5,
+  "arrow": 105.4,
+  "curve": 108.5,
+  "crossroad": 105.0,
+  "night": 30.4
+ }
+}

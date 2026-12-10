@@ -1,0 +1,41 @@
+{
+  "test_images": 34680,
+  "unique_entries": 34680,
+  "category_counts": {
+    "test0_normal.txt": 9621,
+    "test1_crowd.txt": 8113,
+    "test2_hlight.txt": 486,
+    "test3_shadow.txt": 930,
+    "test4_noline.txt": 4067,
+    "test5_arrow.txt": 890,
+    "test6_curve.txt": 422,
+    "test7_cross.txt": 3122,
+    "test8_night.txt": 7029
+  },
+  "category_sum": 34680,
+  "category_union_equals_test": true,
+  "note": "test.txt \ud56d\ubaa9\uc740 \uc55e\uc5d0 / \uac00 \uc788\uace0 \ubc94\uc8fc \ubaa9\ub85d\uc740 \uc5c6\ub2e4. \ube44\uad50 \uc2dc \uc815\uaddc\ud654\ud568",
+  "missing_images": {
+    "n": 0,
+    "examples": []
+  },
+  "missing_lines_txt": {
+    "n": 0,
+    "examples": []
+  },
+  "missing_w16_masks": {
+    "n": 0,
+    "examples": []
+  },
+  "w16_mask_files": 36137,
+  "w16_masks_not_in_test": {
+    "n": 1457,
+    "examples": [
+      "driver_100_30frame/05250322_0271.MP4/00000",
+      "driver_100_30frame/05250322_0271.MP4/00030",
+      "driver_100_30frame/05250322_0271.MP4/00060",
+      "driver_100_30frame/05250322_0271.MP4/00090",
+      "driver_100_30frame/05250322_0271.MP4/00120"
+    ]
+  }
+}
