@@ -1,6 +1,6 @@
 # Lane Segmentation Challenge 재현 프로젝트
 
-> 다음 단계: 이 재현 코드를 TuSimple 표준 벤치마크(공식 Accuracy·FP·FN), 원인 분리 실험, 배포 측정으로 확장한 [lane-detection-benchmark](../lane-detection-benchmark/README.md)
+> 고도화 버전: [../lane-detection-benchmark](../lane-detection-benchmark/README.md) — TuSimple 표준 벤치마크, 원인 분리 실험, CULane 평가, 배포 측정
 
 ## 프로젝트 배경
 

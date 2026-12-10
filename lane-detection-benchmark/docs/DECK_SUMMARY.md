@@ -1,6 +1,7 @@
 # 덱 보강 요약 (기존 20장 덱에 추가할 섹션)
 
 > pptx는 수정하지 않았다. 슬라이드마다 제목 · 핵심 문장 · 표/그림 경로 · 수치(등급). TuSimple 지표는 로컬 공식 스크립트 계산이며 리더보드 제출이 아니다.
+> 2026-12-10 최종 수치. `python scripts/verify_claims.py`로 결과 파일과 대조한다.
 
 ## 섹션 A. 표준 벤치마크
 
@@ -59,3 +60,16 @@ TuSimple로만 학습한 모델을 CULane에 그대로 적용하면 두 모델 �
 ONNX와 PyTorch 출력의 오차를 쟀다(허용 기준은 미리 정하지 않음, 선택 τ에서의 마스크 일치는 재지 않음). NPU 실행은 하지 않았고 확인할 항목만 정리했다.
 - 경로: `results/deploy.md`, `docs/npu_notes.md`
 - 수치(CUDA, 20장): 로짓 최대 절대오차 B0 0.0073, E1 0.0235, M1 0.0553, 부호가 다른 화소 3 / 11 / 11개 (MEASURED, 단일 실행)
+
+## 섹션 E. 검증과 한계
+
+### E1. 낮은 CULane 점수를 믿기 전에 두 가지를 확인했다
+예측 코드를 TuSimple에 그대로 적용해 기존 점수가 나오는지 보고, F1을 다른 공개 구현으로도 계산했다. 둘 다 미리 적은 기준 안이었다. 공식 C++ 도구와의 대조는 아니다.
+- 경로: `results/verification/tusimple_e2e.json`, `results/verification/culane_metric_crosscheck.md`
+- 수치(MEASURED, 단일 실행): V1 차이 |ΔAcc| 0.000004, |ΔFP| 0.00009, |ΔFN| 0.00000 → 「일치」. V2 범주별·전체 |ΔF1| 최대 0.0013 → 「일치」
+
+### E2. 무엇을 말할 수 없는가
+효과를 확인한 단일 변경은 없고, CULane F1은 비공식 값이다. test 0601은 학습 주행과 인접하고, CARLA 검증 프레임도 인접하다. 실패 태그는 AI 판정이며, CULane 미세조정은 하지 않았고, seed는 3개다.
+- 경로: `README.md` 한계 절, `docs/conclusions.md`
+- 과정 전체: `docs/JOURNEY.md`, 수치별 근거: `docs/EVIDENCE.md`
+
