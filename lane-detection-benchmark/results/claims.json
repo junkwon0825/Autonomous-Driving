@@ -1,0 +1,4176 @@
+{
+ "note": "문서 수치와 결과 파일의 연결. 확인: python scripts/verify_claims.py",
+ "groups": [
+  {
+   "id": "data",
+   "title": "데이터 동일성과 분할",
+   "command": "`scripts/check_identity.py`, `scripts/make_splits.py`, `scripts/check_leakage.py`",
+   "verification": "[verification.md](verification.md) 독립 재계산 (2026-12-09)"
+  },
+  {
+   "id": "tusimple",
+   "title": "TuSimple 공식 지표",
+   "command": "`scripts/run.py train/select/test --config configs/phase2/*.yaml`, `scripts/summarize.py`; 기존 모델은 `configs/phase2/baseline_kaggle.yaml`",
+   "verification": "[verification.md](verification.md): `test_pred.json` 재채점. V1이 B0 seed 42를 다른 경로로 재현"
+  },
+  {
+   "id": "ablation",
+   "title": "원인 분리 실험",
+   "command": "`scripts/run.py`, `scripts/decide.py compose/finalize`, `scripts/summarize.py`, `scripts/posthoc_by_folder.py`",
+   "verification": "[pre_unseal_check.md](pre_unseal_check.md)·[verification.md](verification.md): 부트스트랩 CI 재계산"
+  },
+  {
+   "id": "culane",
+   "title": "CULane zero-shot",
+   "command": "`scripts/predict_culane.py`, `evaluate_culane.py`, `aggregate_culane.py`, `summarize_culane.py`",
+   "verification": "V1·V2, [culane_results.md](culane_results.md) §5. 비공식 F1"
+  },
+  {
+   "id": "deploy",
+   "title": "배포",
+   "command": "`scripts/deploy.py`",
+   "verification": "[verification.md](verification.md) 파일 대조. 지연은 다시 재지 않음"
+  },
+  {
+   "id": "carla",
+   "title": "CARLA·실패 태그",
+   "command": "`scripts/run_carla.py`, `scripts/failure_overlays.py make/count`",
+   "verification": "[verification.md](verification.md): 태그 수 재집계. 태그 내용은 사람 검토 전"
+  },
+  {
+   "id": "verify",
+   "title": "마무리 검증 V1·V2",
+   "command": "`scripts/verify_e2e_tusimple.py`, `scripts/verify_culane_metric.py`",
+   "verification": "판정 기준을 실행 전에 커밋 (`bc3456f`)"
+  },
+  {
+   "id": "external",
+   "title": "파일로 대조할 수 없는 값",
+   "command": "해당 없음",
+   "verification": "문서에 값이 있는지만 확인"
+  }
+ ],
+ "claims": [
+  {
+   "id": "identity.train",
+   "group": "data",
+   "item": "TuSimple 라벨과 이름이 일치한 학습 장수",
+   "grade": "MEASURED",
+   "value": "3,626",
+   "source": {
+    "file": "results/dataset_identity_overlay.json",
+    "key": "train.label_records"
+   },
+   "fmt": ",d",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "## 1.",
+     "anchor": "파일 이름이 TuSimple 라벨과 일치"
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### A1.",
+     "anchor": "수치:"
+    }
+   ]
+  },
+  {
+   "id": "identity.dice18",
+   "group": "data",
+   "item": "굵기 18 px 라벨과 대회 마스크의 평균 Dice",
+   "grade": "MEASURED",
+   "value": "0.9668",
+   "source": {
+    "file": "results/dataset_identity_overlay.json",
+    "key": "dice_by_thickness.18.mean"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "## 1.",
+     "anchor": "파일 이름이 TuSimple 라벨과 일치"
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### A1.",
+     "anchor": "수치:"
+    }
+   ]
+  },
+  {
+   "id": "identity.test",
+   "group": "data",
+   "item": "TuSimple test와 1:1 대응한 장수",
+   "grade": "MEASURED",
+   "value": "2,782",
+   "source": {
+    "file": "results/dataset_identity_overlay.json",
+    "key": "test.unique_names"
+   },
+   "fmt": ",d",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "## 1.",
+     "anchor": "TuSimple test와 1:1"
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### A1.",
+     "anchor": "수치:"
+    },
+    {
+     "doc": "README.md",
+     "section": "### 2.1",
+     "anchor": "TuSimple 공식 지표 (test"
+    }
+   ]
+  },
+  {
+   "id": "split.train",
+   "group": "data",
+   "item": "학습 split 장수",
+   "grade": "MEASURED",
+   "value": "3,268",
+   "source": {
+    "file": "results/leakage_check.json",
+    "key": "checks.L1_counts.value.train"
+   },
+   "fmt": ",d",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "## 1.",
+     "anchor": "| 학습 |",
+     "col": 2
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### B1.",
+     "anchor": "수치:"
+    }
+   ]
+  },
+  {
+   "id": "split.sel",
+   "group": "data",
+   "item": "선택 split 장수",
+   "grade": "MEASURED",
+   "value": "358",
+   "source": {
+    "file": "results/leakage_check.json",
+    "key": "checks.L1_counts.value.sel"
+   },
+   "fmt": ",d",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "## 1.",
+     "anchor": "| 선택 (",
+     "col": 2
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### B1.",
+     "anchor": "수치:"
+    }
+   ]
+  },
+  {
+   "id": "split.test",
+   "group": "data",
+   "item": "보고 split 장수",
+   "grade": "MEASURED",
+   "value": "2,782",
+   "source": {
+    "file": "results/leakage_check.json",
+    "key": "checks.L1_counts.value.test"
+   },
+   "fmt": ",d",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "## 1.",
+     "anchor": "| 보고 |",
+     "col": 2
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### B1.",
+     "anchor": "수치:"
+    }
+   ]
+  },
+  {
+   "id": "leak.0601",
+   "group": "data",
+   "item": "test 0601 장수 (모두 학습 주행과 10초 이내)",
+   "grade": "MEASURED",
+   "value": "819",
+   "source": {
+    "file": "results/leakage_check.json",
+    "key": "checks.L6_gap_test0601_to_train0601.value.within_10s"
+   },
+   "fmt": "d",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "## 5.",
+     "anchor": "TuSimple test 0601 폴더는"
+    }
+   ]
+  },
+  {
+   "id": "baseline.accuracy",
+   "group": "tusimple",
+   "item": "기존 체크포인트 test Acc (단일)",
+   "grade": "MEASURED",
+   "value": "0.9335",
+   "source": {
+    "file": "results/tusimple/baseline_test_eval.json",
+    "key": "tusimple.accuracy"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.1",
+     "anchor": "| 기존 Kaggle 체크포인트",
+     "col": 2
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### A2.",
+     "anchor": "수치:"
+    }
+   ]
+  },
+  {
+   "id": "baseline.fp",
+   "group": "tusimple",
+   "item": "기존 체크포인트 test FP (단일)",
+   "grade": "MEASURED",
+   "value": "0.1081",
+   "source": {
+    "file": "results/tusimple/baseline_test_eval.json",
+    "key": "tusimple.fp"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.1",
+     "anchor": "| 기존 Kaggle 체크포인트",
+     "col": 3
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### A2.",
+     "anchor": "수치:"
+    }
+   ]
+  },
+  {
+   "id": "baseline.fn",
+   "group": "tusimple",
+   "item": "기존 체크포인트 test FN (단일)",
+   "grade": "MEASURED",
+   "value": "0.1068",
+   "source": {
+    "file": "results/tusimple/baseline_test_eval.json",
+    "key": "tusimple.fn"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.1",
+     "anchor": "| 기존 Kaggle 체크포인트",
+     "col": 4
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### A2.",
+     "anchor": "수치:"
+    }
+   ]
+  },
+  {
+   "id": "baseline.dice",
+   "group": "tusimple",
+   "item": "기존 체크포인트 test Dice (τ 0.30)",
+   "grade": "MEASURED",
+   "value": "0.7609",
+   "source": {
+    "file": "results/tusimple/baseline_test_eval.json",
+    "key": "dice.mean_dice"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.1",
+     "anchor": "| 기존 Kaggle 체크포인트",
+     "col": 5
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### A2.",
+     "anchor": "수치:"
+    }
+   ]
+  },
+  {
+   "id": "baseline.dice035",
+   "group": "tusimple",
+   "item": "기존 체크포인트 test Dice (사전 고정 τ 0.35)",
+   "grade": "MEASURED",
+   "value": "0.7613",
+   "source": {
+    "file": "results/tusimple/baseline_test_dice_tau035.json",
+    "key": "dice.mean_dice"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.1",
+     "anchor": "사전 고정 τ 0.35에서의"
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### A2.",
+     "anchor": "수치:"
+    }
+   ]
+  },
+  {
+   "id": "B0.test_acc.mean",
+   "group": "tusimple",
+   "item": "B0 test Acc 평균 (seed 3개)",
+   "grade": "MEASURED",
+   "value": "0.9438",
+   "source": {
+    "file": "results/ablation_groups.json",
+    "key": "B0.test_acc.mean"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.1",
+     "anchor": "| B0 ",
+     "col": 2
+    }
+   ]
+  },
+  {
+   "id": "B0.test_acc.std",
+   "group": "tusimple",
+   "item": "B0 test Acc 표준편차 (seed 3개)",
+   "grade": "MEASURED",
+   "value": "0.0018",
+   "source": {
+    "file": "results/ablation_groups.json",
+    "key": "B0.test_acc.std"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.1",
+     "anchor": "| B0 ",
+     "col": 2
+    }
+   ]
+  },
+  {
+   "id": "B0.test_fp.mean",
+   "group": "tusimple",
+   "item": "B0 test FP 평균 (seed 3개)",
+   "grade": "MEASURED",
+   "value": "0.0852",
+   "source": {
+    "file": "results/ablation_groups.json",
+    "key": "B0.test_fp.mean"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.1",
+     "anchor": "| B0 ",
+     "col": 3
+    }
+   ]
+  },
+  {
+   "id": "B0.test_fp.std",
+   "group": "tusimple",
+   "item": "B0 test FP 표준편차 (seed 3개)",
+   "grade": "MEASURED",
+   "value": "0.0084",
+   "source": {
+    "file": "results/ablation_groups.json",
+    "key": "B0.test_fp.std"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.1",
+     "anchor": "| B0 ",
+     "col": 3
+    }
+   ]
+  },
+  {
+   "id": "B0.test_fn.mean",
+   "group": "tusimple",
+   "item": "B0 test FN 평균 (seed 3개)",
+   "grade": "MEASURED",
+   "value": "0.0729",
+   "source": {
+    "file": "results/ablation_groups.json",
+    "key": "B0.test_fn.mean"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.1",
+     "anchor": "| B0 ",
+     "col": 4
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### B3.",
+     "anchor": "수치(seed 3개"
+    }
+   ]
+  },
+  {
+   "id": "B0.test_fn.std",
+   "group": "tusimple",
+   "item": "B0 test FN 표준편차 (seed 3개)",
+   "grade": "MEASURED",
+   "value": "0.0039",
+   "source": {
+    "file": "results/ablation_groups.json",
+    "key": "B0.test_fn.std"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.1",
+     "anchor": "| B0 ",
+     "col": 4
+    }
+   ]
+  },
+  {
+   "id": "B0.test_dice.mean",
+   "group": "tusimple",
+   "item": "B0 test Dice 평균 (seed 3개)",
+   "grade": "MEASURED",
+   "value": "0.7846",
+   "source": {
+    "file": "results/ablation_groups.json",
+    "key": "B0.test_dice.mean"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.1",
+     "anchor": "| B0 ",
+     "col": 5
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### B3.",
+     "anchor": "수치(seed 3개"
+    }
+   ]
+  },
+  {
+   "id": "B0.test_dice.std",
+   "group": "tusimple",
+   "item": "B0 test Dice 표준편차 (seed 3개)",
+   "grade": "MEASURED",
+   "value": "0.0042",
+   "source": {
+    "file": "results/ablation_groups.json",
+    "key": "B0.test_dice.std"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.1",
+     "anchor": "| B0 ",
+     "col": 5
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### B3.",
+     "anchor": "수치(seed 3개"
+    }
+   ]
+  },
+  {
+   "id": "E1.test_acc.mean",
+   "group": "tusimple",
+   "item": "E1 test Acc 평균 (seed 3개)",
+   "grade": "MEASURED",
+   "value": "0.9456",
+   "source": {
+    "file": "results/ablation_groups.json",
+    "key": "E1.test_acc.mean"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.1",
+     "anchor": "| E1 ",
+     "col": 2
+    }
+   ]
+  },
+  {
+   "id": "E1.test_acc.std",
+   "group": "tusimple",
+   "item": "E1 test Acc 표준편차 (seed 3개)",
+   "grade": "MEASURED",
+   "value": "0.0009",
+   "source": {
+    "file": "results/ablation_groups.json",
+    "key": "E1.test_acc.std"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.1",
+     "anchor": "| E1 ",
+     "col": 2
+    }
+   ]
+  },
+  {
+   "id": "E1.test_fp.mean",
+   "group": "tusimple",
+   "item": "E1 test FP 평균 (seed 3개)",
+   "grade": "MEASURED",
+   "value": "0.0827",
+   "source": {
+    "file": "results/ablation_groups.json",
+    "key": "E1.test_fp.mean"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.1",
+     "anchor": "| E1 ",
+     "col": 3
+    }
+   ]
+  },
+  {
+   "id": "E1.test_fp.std",
+   "group": "tusimple",
+   "item": "E1 test FP 표준편차 (seed 3개)",
+   "grade": "MEASURED",
+   "value": "0.0076",
+   "source": {
+    "file": "results/ablation_groups.json",
+    "key": "E1.test_fp.std"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.1",
+     "anchor": "| E1 ",
+     "col": 3
+    }
+   ]
+  },
+  {
+   "id": "E1.test_fn.mean",
+   "group": "tusimple",
+   "item": "E1 test FN 평균 (seed 3개)",
+   "grade": "MEASURED",
+   "value": "0.0653",
+   "source": {
+    "file": "results/ablation_groups.json",
+    "key": "E1.test_fn.mean"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.1",
+     "anchor": "| E1 ",
+     "col": 4
+    }
+   ]
+  },
+  {
+   "id": "E1.test_fn.std",
+   "group": "tusimple",
+   "item": "E1 test FN 표준편차 (seed 3개)",
+   "grade": "MEASURED",
+   "value": "0.0030",
+   "source": {
+    "file": "results/ablation_groups.json",
+    "key": "E1.test_fn.std"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.1",
+     "anchor": "| E1 ",
+     "col": 4
+    }
+   ]
+  },
+  {
+   "id": "E1.test_dice.mean",
+   "group": "tusimple",
+   "item": "E1 test Dice 평균 (seed 3개)",
+   "grade": "MEASURED",
+   "value": "0.7835",
+   "source": {
+    "file": "results/ablation_groups.json",
+    "key": "E1.test_dice.mean"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.1",
+     "anchor": "| E1 ",
+     "col": 5
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### B3.",
+     "anchor": "수치(seed 3개"
+    }
+   ]
+  },
+  {
+   "id": "E1.test_dice.std",
+   "group": "tusimple",
+   "item": "E1 test Dice 표준편차 (seed 3개)",
+   "grade": "MEASURED",
+   "value": "0.0009",
+   "source": {
+    "file": "results/ablation_groups.json",
+    "key": "E1.test_dice.std"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.1",
+     "anchor": "| E1 ",
+     "col": 5
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### B3.",
+     "anchor": "수치(seed 3개"
+    }
+   ]
+  },
+  {
+   "id": "L1.test_acc.mean",
+   "group": "tusimple",
+   "item": "L1 test Acc 평균 (seed 3개)",
+   "grade": "MEASURED",
+   "value": "0.9386",
+   "source": {
+    "file": "results/ablation_groups.json",
+    "key": "L1.test_acc.mean"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.1",
+     "anchor": "| L1 ",
+     "col": 2
+    }
+   ]
+  },
+  {
+   "id": "L1.test_acc.std",
+   "group": "tusimple",
+   "item": "L1 test Acc 표준편차 (seed 3개)",
+   "grade": "MEASURED",
+   "value": "0.0013",
+   "source": {
+    "file": "results/ablation_groups.json",
+    "key": "L1.test_acc.std"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.1",
+     "anchor": "| L1 ",
+     "col": 2
+    }
+   ]
+  },
+  {
+   "id": "L1.test_fp.mean",
+   "group": "tusimple",
+   "item": "L1 test FP 평균 (seed 3개)",
+   "grade": "MEASURED",
+   "value": "0.0860",
+   "source": {
+    "file": "results/ablation_groups.json",
+    "key": "L1.test_fp.mean"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.1",
+     "anchor": "| L1 ",
+     "col": 3
+    }
+   ]
+  },
+  {
+   "id": "L1.test_fp.std",
+   "group": "tusimple",
+   "item": "L1 test FP 표준편차 (seed 3개)",
+   "grade": "MEASURED",
+   "value": "0.0056",
+   "source": {
+    "file": "results/ablation_groups.json",
+    "key": "L1.test_fp.std"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.1",
+     "anchor": "| L1 ",
+     "col": 3
+    }
+   ]
+  },
+  {
+   "id": "L1.test_fn.mean",
+   "group": "tusimple",
+   "item": "L1 test FN 평균 (seed 3개)",
+   "grade": "MEASURED",
+   "value": "0.0916",
+   "source": {
+    "file": "results/ablation_groups.json",
+    "key": "L1.test_fn.mean"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.1",
+     "anchor": "| L1 ",
+     "col": 4
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### B3.",
+     "anchor": "수치(seed 3개"
+    }
+   ]
+  },
+  {
+   "id": "L1.test_fn.std",
+   "group": "tusimple",
+   "item": "L1 test FN 표준편차 (seed 3개)",
+   "grade": "MEASURED",
+   "value": "0.0043",
+   "source": {
+    "file": "results/ablation_groups.json",
+    "key": "L1.test_fn.std"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.1",
+     "anchor": "| L1 ",
+     "col": 4
+    }
+   ]
+  },
+  {
+   "id": "L1.test_dice.mean",
+   "group": "tusimple",
+   "item": "L1 test Dice 평균 (seed 3개)",
+   "grade": "MEASURED",
+   "value": "0.7800",
+   "source": {
+    "file": "results/ablation_groups.json",
+    "key": "L1.test_dice.mean"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.1",
+     "anchor": "| L1 ",
+     "col": 5
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### B3.",
+     "anchor": "수치(seed 3개"
+    }
+   ]
+  },
+  {
+   "id": "L1.test_dice.std",
+   "group": "tusimple",
+   "item": "L1 test Dice 표준편차 (seed 3개)",
+   "grade": "MEASURED",
+   "value": "0.0061",
+   "source": {
+    "file": "results/ablation_groups.json",
+    "key": "L1.test_dice.std"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.1",
+     "anchor": "| L1 ",
+     "col": 5
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### B3.",
+     "anchor": "수치(seed 3개"
+    }
+   ]
+  },
+  {
+   "id": "T1.test_acc.mean",
+   "group": "tusimple",
+   "item": "T1 test Acc 평균 (seed 3개)",
+   "grade": "MEASURED",
+   "value": "0.9384",
+   "source": {
+    "file": "results/ablation_groups.json",
+    "key": "T1.test_acc.mean"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.1",
+     "anchor": "| T1 ",
+     "col": 2
+    }
+   ]
+  },
+  {
+   "id": "T1.test_acc.std",
+   "group": "tusimple",
+   "item": "T1 test Acc 표준편차 (seed 3개)",
+   "grade": "MEASURED",
+   "value": "0.0037",
+   "source": {
+    "file": "results/ablation_groups.json",
+    "key": "T1.test_acc.std"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.1",
+     "anchor": "| T1 ",
+     "col": 2
+    }
+   ]
+  },
+  {
+   "id": "T1.test_fp.mean",
+   "group": "tusimple",
+   "item": "T1 test FP 평균 (seed 3개)",
+   "grade": "MEASURED",
+   "value": "0.0925",
+   "source": {
+    "file": "results/ablation_groups.json",
+    "key": "T1.test_fp.mean"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.1",
+     "anchor": "| T1 ",
+     "col": 3
+    }
+   ]
+  },
+  {
+   "id": "T1.test_fp.std",
+   "group": "tusimple",
+   "item": "T1 test FP 표준편차 (seed 3개)",
+   "grade": "MEASURED",
+   "value": "0.0056",
+   "source": {
+    "file": "results/ablation_groups.json",
+    "key": "T1.test_fp.std"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.1",
+     "anchor": "| T1 ",
+     "col": 3
+    }
+   ]
+  },
+  {
+   "id": "T1.test_fn.mean",
+   "group": "tusimple",
+   "item": "T1 test FN 평균 (seed 3개)",
+   "grade": "MEASURED",
+   "value": "0.0865",
+   "source": {
+    "file": "results/ablation_groups.json",
+    "key": "T1.test_fn.mean"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.1",
+     "anchor": "| T1 ",
+     "col": 4
+    }
+   ]
+  },
+  {
+   "id": "T1.test_fn.std",
+   "group": "tusimple",
+   "item": "T1 test FN 표준편차 (seed 3개)",
+   "grade": "MEASURED",
+   "value": "0.0118",
+   "source": {
+    "file": "results/ablation_groups.json",
+    "key": "T1.test_fn.std"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.1",
+     "anchor": "| T1 ",
+     "col": 4
+    }
+   ]
+  },
+  {
+   "id": "T1.test_dice.mean",
+   "group": "tusimple",
+   "item": "T1 test Dice 평균 (seed 3개)",
+   "grade": "MEASURED",
+   "value": "0.7860",
+   "source": {
+    "file": "results/ablation_groups.json",
+    "key": "T1.test_dice.mean"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.1",
+     "anchor": "| T1 ",
+     "col": 5
+    }
+   ]
+  },
+  {
+   "id": "T1.test_dice.std",
+   "group": "tusimple",
+   "item": "T1 test Dice 표준편차 (seed 3개)",
+   "grade": "MEASURED",
+   "value": "0.0043",
+   "source": {
+    "file": "results/ablation_groups.json",
+    "key": "T1.test_dice.std"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.1",
+     "anchor": "| T1 ",
+     "col": 5
+    }
+   ]
+  },
+  {
+   "id": "M1.test_acc",
+   "group": "tusimple",
+   "item": "M1 test Acc (단일)",
+   "grade": "MEASURED",
+   "value": "0.9472",
+   "source": {
+    "file": "results/ablation.csv",
+    "key": "run=M1,seed=42|test_acc"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.1",
+     "anchor": "| M1 ",
+     "col": 2
+    }
+   ]
+  },
+  {
+   "id": "M1.test_fp",
+   "group": "tusimple",
+   "item": "M1 test FP (단일)",
+   "grade": "MEASURED",
+   "value": "0.0803",
+   "source": {
+    "file": "results/ablation.csv",
+    "key": "run=M1,seed=42|test_fp"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.1",
+     "anchor": "| M1 ",
+     "col": 3
+    }
+   ]
+  },
+  {
+   "id": "M1.test_fn",
+   "group": "tusimple",
+   "item": "M1 test FN (단일)",
+   "grade": "MEASURED",
+   "value": "0.0712",
+   "source": {
+    "file": "results/ablation.csv",
+    "key": "run=M1,seed=42|test_fn"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.1",
+     "anchor": "| M1 ",
+     "col": 4
+    }
+   ]
+  },
+  {
+   "id": "M1.test_dice",
+   "group": "tusimple",
+   "item": "M1 test Dice (단일)",
+   "grade": "MEASURED",
+   "value": "0.7861",
+   "source": {
+    "file": "results/ablation.csv",
+    "key": "run=M1,seed=42|test_dice"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.1",
+     "anchor": "| M1 ",
+     "col": 5
+    }
+   ]
+  },
+  {
+   "id": "s42.B0.test_dice",
+   "group": "ablation",
+   "item": "B0 test Dice (seed 42)",
+   "grade": "MEASURED",
+   "value": "0.7866",
+   "source": {
+    "file": "results/ablation.csv",
+    "key": "run=B0,seed=42|test_dice"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.2",
+     "anchor": "| B0 |",
+     "col": 4
+    }
+   ]
+  },
+  {
+   "id": "s42.B0.test_acc",
+   "group": "ablation",
+   "item": "B0 Acc (seed 42)",
+   "grade": "MEASURED",
+   "value": "0.9417",
+   "source": {
+    "file": "results/ablation.csv",
+    "key": "run=B0,seed=42|test_acc"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.2",
+     "anchor": "| B0 |",
+     "col": 5
+    }
+   ]
+  },
+  {
+   "id": "s42.B0.test_fp",
+   "group": "ablation",
+   "item": "B0 FP (seed 42)",
+   "grade": "MEASURED",
+   "value": "0.0890",
+   "source": {
+    "file": "results/ablation.csv",
+    "key": "run=B0,seed=42|test_fp"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.2",
+     "anchor": "| B0 |",
+     "col": 6
+    }
+   ]
+  },
+  {
+   "id": "s42.B0.test_fn",
+   "group": "ablation",
+   "item": "B0 FN (seed 42)",
+   "grade": "MEASURED",
+   "value": "0.0757",
+   "source": {
+    "file": "results/ablation.csv",
+    "key": "run=B0,seed=42|test_fn"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.2",
+     "anchor": "| B0 |",
+     "col": 7
+    }
+   ]
+  },
+  {
+   "id": "s42.E1.test_dice",
+   "group": "ablation",
+   "item": "E1 test Dice (seed 42)",
+   "grade": "MEASURED",
+   "value": "0.7843",
+   "source": {
+    "file": "results/ablation.csv",
+    "key": "run=E1,seed=42|test_dice"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.2",
+     "anchor": "| E1 |",
+     "col": 4
+    }
+   ]
+  },
+  {
+   "id": "s42.E1.test_acc",
+   "group": "ablation",
+   "item": "E1 Acc (seed 42)",
+   "grade": "MEASURED",
+   "value": "0.9453",
+   "source": {
+    "file": "results/ablation.csv",
+    "key": "run=E1,seed=42|test_acc"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.2",
+     "anchor": "| E1 |",
+     "col": 5
+    }
+   ]
+  },
+  {
+   "id": "s42.E1.test_fp",
+   "group": "ablation",
+   "item": "E1 FP (seed 42)",
+   "grade": "MEASURED",
+   "value": "0.0828",
+   "source": {
+    "file": "results/ablation.csv",
+    "key": "run=E1,seed=42|test_fp"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.2",
+     "anchor": "| E1 |",
+     "col": 6
+    }
+   ]
+  },
+  {
+   "id": "s42.E1.test_fn",
+   "group": "ablation",
+   "item": "E1 FN (seed 42)",
+   "grade": "MEASURED",
+   "value": "0.0671",
+   "source": {
+    "file": "results/ablation.csv",
+    "key": "run=E1,seed=42|test_fn"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.2",
+     "anchor": "| E1 |",
+     "col": 7
+    }
+   ]
+  },
+  {
+   "id": "s42.E1.delta",
+   "group": "ablation",
+   "item": "E1 0531 Δ Dice vs B0",
+   "grade": "MEASURED",
+   "value": "-0.0011",
+   "source": {
+    "file": "results/phase2_composition.json",
+    "key": "effects.E1.delta_vs_B0"
+   },
+   "fmt": "+.4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.2",
+     "anchor": "| E1 |",
+     "col": 2
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### B2.",
+     "anchor": "수치(0531"
+    }
+   ]
+  },
+  {
+   "id": "s42.E1.verdict",
+   "group": "ablation",
+   "item": "E1 사전 등록 판정",
+   "grade": "MEASURED",
+   "value": "차이 불명",
+   "source": {
+    "file": "results/phase2_composition.json",
+    "key": "effects.E1.verdict"
+   },
+   "fmt": "verdict",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.2",
+     "anchor": "| E1 |",
+     "col": 3
+    }
+   ]
+  },
+  {
+   "id": "s42.L1.test_dice",
+   "group": "ablation",
+   "item": "L1 test Dice (seed 42)",
+   "grade": "MEASURED",
+   "value": "0.7851",
+   "source": {
+    "file": "results/ablation.csv",
+    "key": "run=L1,seed=42|test_dice"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.2",
+     "anchor": "| L1 |",
+     "col": 4
+    }
+   ]
+  },
+  {
+   "id": "s42.L1.test_acc",
+   "group": "ablation",
+   "item": "L1 Acc (seed 42)",
+   "grade": "MEASURED",
+   "value": "0.9371",
+   "source": {
+    "file": "results/ablation.csv",
+    "key": "run=L1,seed=42|test_acc"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.2",
+     "anchor": "| L1 |",
+     "col": 5
+    }
+   ]
+  },
+  {
+   "id": "s42.L1.test_fp",
+   "group": "ablation",
+   "item": "L1 FP (seed 42)",
+   "grade": "MEASURED",
+   "value": "0.0838",
+   "source": {
+    "file": "results/ablation.csv",
+    "key": "run=L1,seed=42|test_fp"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.2",
+     "anchor": "| L1 |",
+     "col": 6
+    }
+   ]
+  },
+  {
+   "id": "s42.L1.test_fn",
+   "group": "ablation",
+   "item": "L1 FN (seed 42)",
+   "grade": "MEASURED",
+   "value": "0.0954",
+   "source": {
+    "file": "results/ablation.csv",
+    "key": "run=L1,seed=42|test_fn"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.2",
+     "anchor": "| L1 |",
+     "col": 7
+    }
+   ]
+  },
+  {
+   "id": "s42.L1.delta",
+   "group": "ablation",
+   "item": "L1 0531 Δ Dice vs B0",
+   "grade": "MEASURED",
+   "value": "+0.0075",
+   "source": {
+    "file": "results/phase2_composition.json",
+    "key": "effects.L1.delta_vs_B0"
+   },
+   "fmt": "+.4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.2",
+     "anchor": "| L1 |",
+     "col": 2
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### B2.",
+     "anchor": "수치(0531"
+    }
+   ]
+  },
+  {
+   "id": "s42.L1.verdict",
+   "group": "ablation",
+   "item": "L1 사전 등록 판정",
+   "grade": "MEASURED",
+   "value": "차이 불명",
+   "source": {
+    "file": "results/phase2_composition.json",
+    "key": "effects.L1.verdict"
+   },
+   "fmt": "verdict",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.2",
+     "anchor": "| L1 |",
+     "col": 3
+    }
+   ]
+  },
+  {
+   "id": "s42.L2.test_dice",
+   "group": "ablation",
+   "item": "L2 test Dice (seed 42)",
+   "grade": "MEASURED",
+   "value": "0.7745",
+   "source": {
+    "file": "results/ablation.csv",
+    "key": "run=L2,seed=42|test_dice"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.2",
+     "anchor": "| L2 |",
+     "col": 4
+    }
+   ]
+  },
+  {
+   "id": "s42.L2.test_acc",
+   "group": "ablation",
+   "item": "L2 Acc (seed 42)",
+   "grade": "MEASURED",
+   "value": "0.9356",
+   "source": {
+    "file": "results/ablation.csv",
+    "key": "run=L2,seed=42|test_acc"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.2",
+     "anchor": "| L2 |",
+     "col": 5
+    }
+   ]
+  },
+  {
+   "id": "s42.L2.test_fp",
+   "group": "ablation",
+   "item": "L2 FP (seed 42)",
+   "grade": "MEASURED",
+   "value": "0.0878",
+   "source": {
+    "file": "results/ablation.csv",
+    "key": "run=L2,seed=42|test_fp"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.2",
+     "anchor": "| L2 |",
+     "col": 6
+    }
+   ]
+  },
+  {
+   "id": "s42.L2.test_fn",
+   "group": "ablation",
+   "item": "L2 FN (seed 42)",
+   "grade": "MEASURED",
+   "value": "0.0977",
+   "source": {
+    "file": "results/ablation.csv",
+    "key": "run=L2,seed=42|test_fn"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.2",
+     "anchor": "| L2 |",
+     "col": 7
+    }
+   ]
+  },
+  {
+   "id": "s42.L2.delta",
+   "group": "ablation",
+   "item": "L2 0531 Δ Dice vs B0",
+   "grade": "MEASURED",
+   "value": "+0.0072",
+   "source": {
+    "file": "results/phase2_composition.json",
+    "key": "effects.L2.delta_vs_B0"
+   },
+   "fmt": "+.4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.2",
+     "anchor": "| L2 |",
+     "col": 2
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### B2.",
+     "anchor": "수치(0531"
+    }
+   ]
+  },
+  {
+   "id": "s42.L2.verdict",
+   "group": "ablation",
+   "item": "L2 사전 등록 판정",
+   "grade": "MEASURED",
+   "value": "차이 불명",
+   "source": {
+    "file": "results/phase2_composition.json",
+    "key": "effects.L2.verdict"
+   },
+   "fmt": "verdict",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.2",
+     "anchor": "| L2 |",
+     "col": 3
+    }
+   ]
+  },
+  {
+   "id": "s42.S1.test_dice",
+   "group": "ablation",
+   "item": "S1 test Dice (seed 42)",
+   "grade": "MEASURED",
+   "value": "0.7845",
+   "source": {
+    "file": "results/ablation.csv",
+    "key": "run=S1,seed=42|test_dice"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.2",
+     "anchor": "| S1 |",
+     "col": 4
+    }
+   ]
+  },
+  {
+   "id": "s42.S1.test_acc",
+   "group": "ablation",
+   "item": "S1 Acc (seed 42)",
+   "grade": "MEASURED",
+   "value": "0.9439",
+   "source": {
+    "file": "results/ablation.csv",
+    "key": "run=S1,seed=42|test_acc"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.2",
+     "anchor": "| S1 |",
+     "col": 5
+    }
+   ]
+  },
+  {
+   "id": "s42.S1.test_fp",
+   "group": "ablation",
+   "item": "S1 FP (seed 42)",
+   "grade": "MEASURED",
+   "value": "0.0966",
+   "source": {
+    "file": "results/ablation.csv",
+    "key": "run=S1,seed=42|test_fp"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.2",
+     "anchor": "| S1 |",
+     "col": 6
+    }
+   ]
+  },
+  {
+   "id": "s42.S1.test_fn",
+   "group": "ablation",
+   "item": "S1 FN (seed 42)",
+   "grade": "MEASURED",
+   "value": "0.0743",
+   "source": {
+    "file": "results/ablation.csv",
+    "key": "run=S1,seed=42|test_fn"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.2",
+     "anchor": "| S1 |",
+     "col": 7
+    }
+   ]
+  },
+  {
+   "id": "s42.S1.delta",
+   "group": "ablation",
+   "item": "S1 0531 Δ Dice vs B0",
+   "grade": "MEASURED",
+   "value": "-0.0034",
+   "source": {
+    "file": "results/phase2_composition.json",
+    "key": "effects.S1.delta_vs_B0"
+   },
+   "fmt": "+.4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.2",
+     "anchor": "| S1 |",
+     "col": 2
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### B2.",
+     "anchor": "수치(0531"
+    }
+   ]
+  },
+  {
+   "id": "s42.S1.verdict",
+   "group": "ablation",
+   "item": "S1 사전 등록 판정",
+   "grade": "MEASURED",
+   "value": "차이 불명",
+   "source": {
+    "file": "results/phase2_composition.json",
+    "key": "effects.S1.verdict"
+   },
+   "fmt": "verdict",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.2",
+     "anchor": "| S1 |",
+     "col": 3
+    }
+   ]
+  },
+  {
+   "id": "s42.T1.test_dice",
+   "group": "ablation",
+   "item": "T1 test Dice (seed 42)",
+   "grade": "MEASURED",
+   "value": "0.7822",
+   "source": {
+    "file": "results/ablation.csv",
+    "key": "run=T1,seed=42|test_dice"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.2",
+     "anchor": "| T1 |",
+     "col": 4
+    }
+   ]
+  },
+  {
+   "id": "s42.T1.test_acc",
+   "group": "ablation",
+   "item": "T1 Acc (seed 42)",
+   "grade": "MEASURED",
+   "value": "0.9349",
+   "source": {
+    "file": "results/ablation.csv",
+    "key": "run=T1,seed=42|test_acc"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.2",
+     "anchor": "| T1 |",
+     "col": 5
+    }
+   ]
+  },
+  {
+   "id": "s42.T1.test_fp",
+   "group": "ablation",
+   "item": "T1 FP (seed 42)",
+   "grade": "MEASURED",
+   "value": "0.0990",
+   "source": {
+    "file": "results/ablation.csv",
+    "key": "run=T1,seed=42|test_fp"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.2",
+     "anchor": "| T1 |",
+     "col": 6
+    }
+   ]
+  },
+  {
+   "id": "s42.T1.test_fn",
+   "group": "ablation",
+   "item": "T1 FN (seed 42)",
+   "grade": "MEASURED",
+   "value": "0.0954",
+   "source": {
+    "file": "results/ablation.csv",
+    "key": "run=T1,seed=42|test_fn"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.2",
+     "anchor": "| T1 |",
+     "col": 7
+    }
+   ]
+  },
+  {
+   "id": "s42.T1.delta",
+   "group": "ablation",
+   "item": "T1 0531 Δ Dice vs B0",
+   "grade": "MEASURED",
+   "value": "-0.0046",
+   "source": {
+    "file": "results/phase2_composition.json",
+    "key": "effects.T1.delta_vs_B0"
+   },
+   "fmt": "+.4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.2",
+     "anchor": "| T1 |",
+     "col": 2
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### B2.",
+     "anchor": "수치(0531"
+    }
+   ]
+  },
+  {
+   "id": "s42.T1.verdict",
+   "group": "ablation",
+   "item": "T1 사전 등록 판정",
+   "grade": "MEASURED",
+   "value": "차이 불명",
+   "source": {
+    "file": "results/phase2_composition.json",
+    "key": "effects.T1.verdict"
+   },
+   "fmt": "verdict",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.2",
+     "anchor": "| T1 |",
+     "col": 3
+    }
+   ]
+  },
+  {
+   "id": "B0.sel_range",
+   "group": "ablation",
+   "item": "B0 seed 간 0531 Dice 범위",
+   "grade": "MEASURED",
+   "value": "0.0109",
+   "source": {
+    "op": "sub",
+    "args": [
+     {
+      "op": "max",
+      "args": [
+       {
+        "file": "results/ablation_groups.json",
+        "key": "B0.sel_dice.values"
+       }
+      ]
+     },
+     {
+      "op": "min",
+      "args": [
+       {
+        "file": "results/ablation_groups.json",
+        "key": "B0.sel_dice.values"
+       }
+      ]
+     }
+    ]
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### B3.",
+     "anchor": "효과 문턱"
+    }
+   ]
+  },
+  {
+   "id": "posthoc.L1.0531",
+   "group": "ablation",
+   "item": "L1−B0 test Dice, 0531 폴더 (사후 분석)",
+   "grade": "MEASURED (사후 분석)",
+   "value": "+0.0053",
+   "source": {
+    "op": "sub",
+    "args": [
+     {
+      "file": "results/posthoc_by_folder.json",
+      "key": "groups.L1.0531.dice.mean"
+     },
+     {
+      "file": "results/posthoc_by_folder.json",
+      "key": "groups.B0.0531.dice.mean"
+     }
+    ]
+   },
+   "fmt": "+.4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.2",
+     "anchor": "날짜 폴더별로 다시 집계"
+    }
+   ]
+  },
+  {
+   "id": "posthoc.L1.0601",
+   "group": "ablation",
+   "item": "L1−B0 test Dice, 0601 폴더 (사후 분석)",
+   "grade": "MEASURED (사후 분석)",
+   "value": "-0.0192",
+   "source": {
+    "op": "sub",
+    "args": [
+     {
+      "file": "results/posthoc_by_folder.json",
+      "key": "groups.L1.0601.dice.mean"
+     },
+     {
+      "file": "results/posthoc_by_folder.json",
+      "key": "groups.B0.0601.dice.mean"
+     }
+    ]
+   },
+   "fmt": "+.4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.2",
+     "anchor": "날짜 폴더별로 다시 집계"
+    }
+   ]
+  },
+  {
+   "id": "culane.images",
+   "group": "culane",
+   "item": "CULane test 장수",
+   "grade": "MEASURED",
+   "value": "34,680",
+   "source": {
+    "file": "results/culane/data_check.json",
+    "key": "test_images"
+   },
+   "fmt": ",d",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "| 전체 |",
+     "col": 1
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### C2.",
+     "anchor": "수치(MEASURED"
+    },
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "CULane zero-shot (test"
+    }
+   ]
+  },
+  {
+   "id": "culane.B0.f1.mean",
+   "group": "culane",
+   "item": "B0 CULane 전체 F1 평균",
+   "grade": "MEASURED",
+   "value": "0.1547",
+   "source": {
+    "file": "results/culane/summary.json",
+    "key": "overall.B0.f1.mean"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "| 전체 |",
+     "col": 2
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### C2.",
+     "anchor": "수치(MEASURED"
+    }
+   ]
+  },
+  {
+   "id": "culane.B0.normal.mean",
+   "group": "culane",
+   "item": "B0 normal F1 평균",
+   "grade": "MEASURED",
+   "value": "0.3016",
+   "source": {
+    "file": "results/culane/summary.json",
+    "key": "categories.normal.B0.f1.mean"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "| normal |",
+     "col": 2
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### C2.",
+     "anchor": "수치(MEASURED"
+    }
+   ]
+  },
+  {
+   "id": "culane.B0.arrow.mean",
+   "group": "culane",
+   "item": "B0 arrow F1 평균",
+   "grade": "MEASURED",
+   "value": "0.2006",
+   "source": {
+    "file": "results/culane/summary.json",
+    "key": "categories.arrow.B0.f1.mean"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "| arrow |",
+     "col": 2
+    }
+   ]
+  },
+  {
+   "id": "culane.B0.curve.mean",
+   "group": "culane",
+   "item": "B0 curve F1 평균",
+   "grade": "MEASURED",
+   "value": "0.1990",
+   "source": {
+    "file": "results/culane/summary.json",
+    "key": "categories.curve.B0.f1.mean"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "| curve |",
+     "col": 2
+    }
+   ]
+  },
+  {
+   "id": "culane.B0.crowded.mean",
+   "group": "culane",
+   "item": "B0 crowded F1 평균",
+   "grade": "MEASURED",
+   "value": "0.1033",
+   "source": {
+    "file": "results/culane/summary.json",
+    "key": "categories.crowded.B0.f1.mean"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "| crowded |",
+     "col": 2
+    }
+   ]
+  },
+  {
+   "id": "culane.B0.dazzle_light.mean",
+   "group": "culane",
+   "item": "B0 dazzle_light F1 평균",
+   "grade": "MEASURED",
+   "value": "0.0846",
+   "source": {
+    "file": "results/culane/summary.json",
+    "key": "categories.dazzle_light.B0.f1.mean"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "| dazzle_light |",
+     "col": 2
+    }
+   ]
+  },
+  {
+   "id": "culane.B0.no_line.mean",
+   "group": "culane",
+   "item": "B0 no_line F1 평균",
+   "grade": "MEASURED",
+   "value": "0.0615",
+   "source": {
+    "file": "results/culane/summary.json",
+    "key": "categories.no_line.B0.f1.mean"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "| no_line |",
+     "col": 2
+    }
+   ]
+  },
+  {
+   "id": "culane.B0.shadow.mean",
+   "group": "culane",
+   "item": "B0 shadow F1 평균",
+   "grade": "MEASURED",
+   "value": "0.0337",
+   "source": {
+    "file": "results/culane/summary.json",
+    "key": "categories.shadow.B0.f1.mean"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "| shadow |",
+     "col": 2
+    }
+   ]
+  },
+  {
+   "id": "culane.B0.night.mean",
+   "group": "culane",
+   "item": "B0 night F1 평균",
+   "grade": "MEASURED",
+   "value": "0.0023",
+   "source": {
+    "file": "results/culane/summary.json",
+    "key": "categories.night.B0.f1.mean"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "| night |",
+     "col": 2
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### C2.",
+     "anchor": "수치(MEASURED"
+    }
+   ]
+  },
+  {
+   "id": "culane.B0.f1.std",
+   "group": "culane",
+   "item": "B0 CULane 전체 F1 표준편차",
+   "grade": "MEASURED",
+   "value": "0.0333",
+   "source": {
+    "file": "results/culane/summary.json",
+    "key": "overall.B0.f1.std"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "| 전체 |",
+     "col": 2
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### C2.",
+     "anchor": "수치(MEASURED"
+    }
+   ]
+  },
+  {
+   "id": "culane.B0.normal.std",
+   "group": "culane",
+   "item": "B0 normal F1 표준편차",
+   "grade": "MEASURED",
+   "value": "0.0532",
+   "source": {
+    "file": "results/culane/summary.json",
+    "key": "categories.normal.B0.f1.std"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "| normal |",
+     "col": 2
+    }
+   ]
+  },
+  {
+   "id": "culane.B0.arrow.std",
+   "group": "culane",
+   "item": "B0 arrow F1 표준편차",
+   "grade": "MEASURED",
+   "value": "0.0562",
+   "source": {
+    "file": "results/culane/summary.json",
+    "key": "categories.arrow.B0.f1.std"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "| arrow |",
+     "col": 2
+    }
+   ]
+  },
+  {
+   "id": "culane.B0.curve.std",
+   "group": "culane",
+   "item": "B0 curve F1 표준편차",
+   "grade": "MEASURED",
+   "value": "0.0366",
+   "source": {
+    "file": "results/culane/summary.json",
+    "key": "categories.curve.B0.f1.std"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "| curve |",
+     "col": 2
+    }
+   ]
+  },
+  {
+   "id": "culane.B0.crowded.std",
+   "group": "culane",
+   "item": "B0 crowded F1 표준편차",
+   "grade": "MEASURED",
+   "value": "0.0303",
+   "source": {
+    "file": "results/culane/summary.json",
+    "key": "categories.crowded.B0.f1.std"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "| crowded |",
+     "col": 2
+    }
+   ]
+  },
+  {
+   "id": "culane.B0.dazzle_light.std",
+   "group": "culane",
+   "item": "B0 dazzle_light F1 표준편차",
+   "grade": "MEASURED",
+   "value": "0.0286",
+   "source": {
+    "file": "results/culane/summary.json",
+    "key": "categories.dazzle_light.B0.f1.std"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "| dazzle_light |",
+     "col": 2
+    }
+   ]
+  },
+  {
+   "id": "culane.B0.no_line.std",
+   "group": "culane",
+   "item": "B0 no_line F1 표준편차",
+   "grade": "MEASURED",
+   "value": "0.0234",
+   "source": {
+    "file": "results/culane/summary.json",
+    "key": "categories.no_line.B0.f1.std"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "| no_line |",
+     "col": 2
+    }
+   ]
+  },
+  {
+   "id": "culane.B0.shadow.std",
+   "group": "culane",
+   "item": "B0 shadow F1 표준편차",
+   "grade": "MEASURED",
+   "value": "0.0129",
+   "source": {
+    "file": "results/culane/summary.json",
+    "key": "categories.shadow.B0.f1.std"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "| shadow |",
+     "col": 2
+    }
+   ]
+  },
+  {
+   "id": "culane.B0.night.std",
+   "group": "culane",
+   "item": "B0 night F1 표준편차",
+   "grade": "MEASURED",
+   "value": "0.0014",
+   "source": {
+    "file": "results/culane/summary.json",
+    "key": "categories.night.B0.f1.std"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "| night |",
+     "col": 2
+    }
+   ]
+  },
+  {
+   "id": "culane.B0.recall",
+   "group": "culane",
+   "item": "B0 CULane 전체 Recall",
+   "grade": "MEASURED",
+   "value": "0.1035",
+   "source": {
+    "file": "results/culane/summary.json",
+    "key": "overall.B0.recall.mean"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "전체 Recall은"
+    }
+   ]
+  },
+  {
+   "id": "culane.B0.precision",
+   "group": "culane",
+   "item": "B0 CULane 전체 Precision",
+   "grade": "MEASURED",
+   "value": "0.3295",
+   "source": {
+    "file": "results/culane/summary.json",
+    "key": "overall.B0.precision.mean"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "전체 Recall은"
+    }
+   ]
+  },
+  {
+   "id": "culane.B0.crossroad",
+   "group": "culane",
+   "item": "B0 crossroad FP 개수 평균",
+   "grade": "MEASURED",
+   "value": "1184",
+   "source": {
+    "file": "results/culane/summary.json",
+    "key": "categories.crossroad.B0.fp.mean"
+   },
+   "fmt": ".0f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "| crossroad (FP 개수)",
+     "col": 2
+    }
+   ]
+  },
+  {
+   "id": "culane.E1.f1.mean",
+   "group": "culane",
+   "item": "E1 CULane 전체 F1 평균",
+   "grade": "MEASURED",
+   "value": "0.0886",
+   "source": {
+    "file": "results/culane/summary.json",
+    "key": "overall.E1.f1.mean"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "| 전체 |",
+     "col": 3
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### C2.",
+     "anchor": "수치(MEASURED"
+    }
+   ]
+  },
+  {
+   "id": "culane.E1.normal.mean",
+   "group": "culane",
+   "item": "E1 normal F1 평균",
+   "grade": "MEASURED",
+   "value": "0.1869",
+   "source": {
+    "file": "results/culane/summary.json",
+    "key": "categories.normal.E1.f1.mean"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "| normal |",
+     "col": 3
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### C2.",
+     "anchor": "수치(MEASURED"
+    }
+   ]
+  },
+  {
+   "id": "culane.E1.arrow.mean",
+   "group": "culane",
+   "item": "E1 arrow F1 평균",
+   "grade": "MEASURED",
+   "value": "0.1055",
+   "source": {
+    "file": "results/culane/summary.json",
+    "key": "categories.arrow.E1.f1.mean"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "| arrow |",
+     "col": 3
+    }
+   ]
+  },
+  {
+   "id": "culane.E1.curve.mean",
+   "group": "culane",
+   "item": "E1 curve F1 평균",
+   "grade": "MEASURED",
+   "value": "0.1087",
+   "source": {
+    "file": "results/culane/summary.json",
+    "key": "categories.curve.E1.f1.mean"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "| curve |",
+     "col": 3
+    }
+   ]
+  },
+  {
+   "id": "culane.E1.crowded.mean",
+   "group": "culane",
+   "item": "E1 crowded F1 평균",
+   "grade": "MEASURED",
+   "value": "0.0548",
+   "source": {
+    "file": "results/culane/summary.json",
+    "key": "categories.crowded.E1.f1.mean"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "| crowded |",
+     "col": 3
+    }
+   ]
+  },
+  {
+   "id": "culane.E1.dazzle_light.mean",
+   "group": "culane",
+   "item": "E1 dazzle_light F1 평균",
+   "grade": "MEASURED",
+   "value": "0.0285",
+   "source": {
+    "file": "results/culane/summary.json",
+    "key": "categories.dazzle_light.E1.f1.mean"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "| dazzle_light |",
+     "col": 3
+    }
+   ]
+  },
+  {
+   "id": "culane.E1.no_line.mean",
+   "group": "culane",
+   "item": "E1 no_line F1 평균",
+   "grade": "MEASURED",
+   "value": "0.0291",
+   "source": {
+    "file": "results/culane/summary.json",
+    "key": "categories.no_line.E1.f1.mean"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "| no_line |",
+     "col": 3
+    }
+   ]
+  },
+  {
+   "id": "culane.E1.shadow.mean",
+   "group": "culane",
+   "item": "E1 shadow F1 평균",
+   "grade": "MEASURED",
+   "value": "0.0230",
+   "source": {
+    "file": "results/culane/summary.json",
+    "key": "categories.shadow.E1.f1.mean"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "| shadow |",
+     "col": 3
+    }
+   ]
+  },
+  {
+   "id": "culane.E1.night.mean",
+   "group": "culane",
+   "item": "E1 night F1 평균",
+   "grade": "MEASURED",
+   "value": "0.0016",
+   "source": {
+    "file": "results/culane/summary.json",
+    "key": "categories.night.E1.f1.mean"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "| night |",
+     "col": 3
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### C2.",
+     "anchor": "수치(MEASURED"
+    }
+   ]
+  },
+  {
+   "id": "culane.E1.f1.std",
+   "group": "culane",
+   "item": "E1 CULane 전체 F1 표준편차",
+   "grade": "MEASURED",
+   "value": "0.0252",
+   "source": {
+    "file": "results/culane/summary.json",
+    "key": "overall.E1.f1.std"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "| 전체 |",
+     "col": 3
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### C2.",
+     "anchor": "수치(MEASURED"
+    }
+   ]
+  },
+  {
+   "id": "culane.E1.normal.std",
+   "group": "culane",
+   "item": "E1 normal F1 표준편차",
+   "grade": "MEASURED",
+   "value": "0.0410",
+   "source": {
+    "file": "results/culane/summary.json",
+    "key": "categories.normal.E1.f1.std"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "| normal |",
+     "col": 3
+    }
+   ]
+  },
+  {
+   "id": "culane.E1.arrow.std",
+   "group": "culane",
+   "item": "E1 arrow F1 표준편차",
+   "grade": "MEASURED",
+   "value": "0.0352",
+   "source": {
+    "file": "results/culane/summary.json",
+    "key": "categories.arrow.E1.f1.std"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "| arrow |",
+     "col": 3
+    }
+   ]
+  },
+  {
+   "id": "culane.E1.curve.std",
+   "group": "culane",
+   "item": "E1 curve F1 표준편차",
+   "grade": "MEASURED",
+   "value": "0.0375",
+   "source": {
+    "file": "results/culane/summary.json",
+    "key": "categories.curve.E1.f1.std"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "| curve |",
+     "col": 3
+    }
+   ]
+  },
+  {
+   "id": "culane.E1.crowded.std",
+   "group": "culane",
+   "item": "E1 crowded F1 표준편차",
+   "grade": "MEASURED",
+   "value": "0.0231",
+   "source": {
+    "file": "results/culane/summary.json",
+    "key": "categories.crowded.E1.f1.std"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "| crowded |",
+     "col": 3
+    }
+   ]
+  },
+  {
+   "id": "culane.E1.dazzle_light.std",
+   "group": "culane",
+   "item": "E1 dazzle_light F1 표준편차",
+   "grade": "MEASURED",
+   "value": "0.0235",
+   "source": {
+    "file": "results/culane/summary.json",
+    "key": "categories.dazzle_light.E1.f1.std"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "| dazzle_light |",
+     "col": 3
+    }
+   ]
+  },
+  {
+   "id": "culane.E1.no_line.std",
+   "group": "culane",
+   "item": "E1 no_line F1 표준편차",
+   "grade": "MEASURED",
+   "value": "0.0132",
+   "source": {
+    "file": "results/culane/summary.json",
+    "key": "categories.no_line.E1.f1.std"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "| no_line |",
+     "col": 3
+    }
+   ]
+  },
+  {
+   "id": "culane.E1.shadow.std",
+   "group": "culane",
+   "item": "E1 shadow F1 표준편차",
+   "grade": "MEASURED",
+   "value": "0.0116",
+   "source": {
+    "file": "results/culane/summary.json",
+    "key": "categories.shadow.E1.f1.std"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "| shadow |",
+     "col": 3
+    }
+   ]
+  },
+  {
+   "id": "culane.E1.night.std",
+   "group": "culane",
+   "item": "E1 night F1 표준편차",
+   "grade": "MEASURED",
+   "value": "0.0008",
+   "source": {
+    "file": "results/culane/summary.json",
+    "key": "categories.night.E1.f1.std"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "| night |",
+     "col": 3
+    }
+   ]
+  },
+  {
+   "id": "culane.E1.recall",
+   "group": "culane",
+   "item": "E1 CULane 전체 Recall",
+   "grade": "MEASURED",
+   "value": "0.0575",
+   "source": {
+    "file": "results/culane/summary.json",
+    "key": "overall.E1.recall.mean"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "전체 Recall은"
+    }
+   ]
+  },
+  {
+   "id": "culane.E1.precision",
+   "group": "culane",
+   "item": "E1 CULane 전체 Precision",
+   "grade": "MEASURED",
+   "value": "0.1945",
+   "source": {
+    "file": "results/culane/summary.json",
+    "key": "overall.E1.precision.mean"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "전체 Recall은"
+    }
+   ]
+  },
+  {
+   "id": "culane.E1.crossroad",
+   "group": "culane",
+   "item": "E1 crossroad FP 개수 평균",
+   "grade": "MEASURED",
+   "value": "1899",
+   "source": {
+    "file": "results/culane/summary.json",
+    "key": "categories.crossroad.E1.fp.mean"
+   },
+   "fmt": ".0f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "| crossroad (FP 개수)",
+     "col": 3
+    }
+   ]
+  },
+  {
+   "id": "culane.normal.images",
+   "group": "culane",
+   "item": "normal 장수",
+   "grade": "MEASURED",
+   "value": "9,621",
+   "source": {
+    "file": "results/culane/summary.json",
+    "key": "categories.normal.images"
+   },
+   "fmt": ",d",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "| normal |",
+     "col": 1
+    }
+   ]
+  },
+  {
+   "id": "culane.arrow.images",
+   "group": "culane",
+   "item": "arrow 장수",
+   "grade": "MEASURED",
+   "value": "890",
+   "source": {
+    "file": "results/culane/summary.json",
+    "key": "categories.arrow.images"
+   },
+   "fmt": ",d",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "| arrow |",
+     "col": 1
+    }
+   ]
+  },
+  {
+   "id": "culane.curve.images",
+   "group": "culane",
+   "item": "curve 장수",
+   "grade": "MEASURED",
+   "value": "422",
+   "source": {
+    "file": "results/culane/summary.json",
+    "key": "categories.curve.images"
+   },
+   "fmt": ",d",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "| curve |",
+     "col": 1
+    }
+   ]
+  },
+  {
+   "id": "culane.crowded.images",
+   "group": "culane",
+   "item": "crowded 장수",
+   "grade": "MEASURED",
+   "value": "8,113",
+   "source": {
+    "file": "results/culane/summary.json",
+    "key": "categories.crowded.images"
+   },
+   "fmt": ",d",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "| crowded |",
+     "col": 1
+    }
+   ]
+  },
+  {
+   "id": "culane.dazzle_light.images",
+   "group": "culane",
+   "item": "dazzle_light 장수",
+   "grade": "MEASURED",
+   "value": "486",
+   "source": {
+    "file": "results/culane/summary.json",
+    "key": "categories.dazzle_light.images"
+   },
+   "fmt": ",d",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "| dazzle_light |",
+     "col": 1
+    }
+   ]
+  },
+  {
+   "id": "culane.no_line.images",
+   "group": "culane",
+   "item": "no_line 장수",
+   "grade": "MEASURED",
+   "value": "4,067",
+   "source": {
+    "file": "results/culane/summary.json",
+    "key": "categories.no_line.images"
+   },
+   "fmt": ",d",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "| no_line |",
+     "col": 1
+    }
+   ]
+  },
+  {
+   "id": "culane.shadow.images",
+   "group": "culane",
+   "item": "shadow 장수",
+   "grade": "MEASURED",
+   "value": "930",
+   "source": {
+    "file": "results/culane/summary.json",
+    "key": "categories.shadow.images"
+   },
+   "fmt": ",d",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "| shadow |",
+     "col": 1
+    }
+   ]
+  },
+  {
+   "id": "culane.night.images",
+   "group": "culane",
+   "item": "night 장수",
+   "grade": "MEASURED",
+   "value": "7,029",
+   "source": {
+    "file": "results/culane/summary.json",
+    "key": "categories.night.images"
+   },
+   "fmt": ",d",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "| night |",
+     "col": 1
+    }
+   ]
+  },
+  {
+   "id": "culane.crossroad.images",
+   "group": "culane",
+   "item": "crossroad 장수",
+   "grade": "MEASURED",
+   "value": "3,122",
+   "source": {
+    "file": "results/culane/summary.json",
+    "key": "categories.crossroad.images"
+   },
+   "fmt": ",d",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "| crossroad (FP 개수)",
+     "col": 1
+    }
+   ]
+  },
+  {
+   "id": "culane.h2",
+   "group": "culane",
+   "item": "H2 판정 (E1 vs B0)",
+   "grade": "MEASURED",
+   "value": "E1이 낮음",
+   "source": {
+    "file": "results/culane/summary.json",
+    "key": "h2"
+   },
+   "fmt": "s",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "사전 등록 판정:"
+    }
+   ]
+  },
+  {
+   "id": "culane.gap",
+   "group": "culane",
+   "item": "H2 간격: B0 최저 − E1 최고",
+   "grade": "MEASURED",
+   "value": "0.0062",
+   "source": {
+    "op": "sub",
+    "args": [
+     {
+      "op": "min",
+      "args": [
+       {
+        "file": "results/culane/summary.json",
+        "key": "overall.B0.f1.seeds"
+       }
+      ]
+     },
+     {
+      "op": "max",
+      "args": [
+       {
+        "file": "results/culane/summary.json",
+        "key": "overall.E1.f1.seeds"
+       }
+      ]
+     }
+    ]
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "사전 등록 판정:"
+    }
+   ]
+  },
+  {
+   "id": "culane.B0.h1",
+   "group": "culane",
+   "item": "H1: B0 최하위 4개 중 예상 범주와 겹치는 수",
+   "grade": "MEASURED",
+   "value": "4",
+   "source": {
+    "op": "len",
+    "args": [
+     {
+      "file": "results/culane/summary.json",
+      "key": "h1.B0.overlap"
+     }
+    ]
+   },
+   "fmt": "d",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "H1(기술 통계"
+    }
+   ]
+  },
+  {
+   "id": "culane.E1.h1",
+   "group": "culane",
+   "item": "H1: E1 최하위 4개 중 예상 범주와 겹치는 수",
+   "grade": "MEASURED",
+   "value": "4",
+   "source": {
+    "op": "len",
+    "args": [
+     {
+      "file": "results/culane/summary.json",
+      "key": "h1.E1.overlap"
+     }
+    ]
+   },
+   "fmt": "d",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.3",
+     "anchor": "H1(기술 통계"
+    }
+   ]
+  },
+  {
+   "id": "deploy.B0.parameters",
+   "group": "deploy",
+   "item": "B0 파라미터",
+   "grade": "MEASURED, 단일 실행",
+   "value": "7,763,041",
+   "source": {
+    "file": "results/deploy.json",
+    "key": "models.B0_s42.parameters"
+   },
+   "fmt": ",d",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.4",
+     "anchor": "| B0 |",
+     "col": 1
+    }
+   ]
+  },
+  {
+   "id": "deploy.B0.onnx_mb",
+   "group": "deploy",
+   "item": "B0 ONNX MB",
+   "grade": "MEASURED, 단일 실행",
+   "value": "31.1",
+   "source": {
+    "file": "results/deploy.json",
+    "key": "models.B0_s42.onnx_mb"
+   },
+   "fmt": ".1f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.4",
+     "anchor": "| B0 |",
+     "col": 2
+    }
+   ]
+  },
+  {
+   "id": "deploy.B0.pytorch_fp32.host.mean_ms",
+   "group": "deploy",
+   "item": "B0 PyTorch FP32 ms",
+   "grade": "MEASURED, 단일 실행",
+   "value": "7.87",
+   "source": {
+    "file": "results/deploy.json",
+    "key": "models.B0_s42.pytorch_fp32.host.mean_ms"
+   },
+   "fmt": ".2f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.4",
+     "anchor": "| B0 |",
+     "col": 3
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### D1.",
+     "anchor": "수치(forward"
+    }
+   ]
+  },
+  {
+   "id": "deploy.B0.pytorch_fp16_autocast.host.mean_ms",
+   "group": "deploy",
+   "item": "B0 FP16 ms",
+   "grade": "MEASURED, 단일 실행",
+   "value": "5.47",
+   "source": {
+    "file": "results/deploy.json",
+    "key": "models.B0_s42.pytorch_fp16_autocast.host.mean_ms"
+   },
+   "fmt": ".2f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.4",
+     "anchor": "| B0 |",
+     "col": 4
+    }
+   ]
+  },
+  {
+   "id": "deploy.B0.ort_CUDAExecutionProvider.host.mean_ms",
+   "group": "deploy",
+   "item": "B0 ONNX Runtime ms",
+   "grade": "MEASURED, 단일 실행",
+   "value": "7.37",
+   "source": {
+    "file": "results/deploy.json",
+    "key": "models.B0_s42.ort_CUDAExecutionProvider.host.mean_ms"
+   },
+   "fmt": ".2f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.4",
+     "anchor": "| B0 |",
+     "col": 5
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### D1.",
+     "anchor": "수치(forward"
+    }
+   ]
+  },
+  {
+   "id": "deploy.B0.dice",
+   "group": "deploy",
+   "item": "B0 test Dice (seed 42)",
+   "grade": "MEASURED, 단일 실행",
+   "value": "0.7866",
+   "source": {
+    "file": "results/ablation.csv",
+    "key": "run=B0,seed=42|test_dice"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.4",
+     "anchor": "| B0 |",
+     "col": 6
+    }
+   ]
+  },
+  {
+   "id": "deploy.B0.logit",
+   "group": "deploy",
+   "item": "B0 ONNX(CUDA) 로짓 최대 절대오차",
+   "grade": "MEASURED, 단일 실행",
+   "value": "0.0073",
+   "source": {
+    "file": "results/deploy.json",
+    "key": "models.B0_s42.ort_CUDAExecutionProvider.max_abs_logit_diff"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### D2.",
+     "anchor": "수치(CUDA"
+    }
+   ]
+  },
+  {
+   "id": "deploy.B0.sign",
+   "group": "deploy",
+   "item": "B0 부호가 다른 화소 수",
+   "grade": "MEASURED, 단일 실행",
+   "value": "3",
+   "source": {
+    "file": "results/deploy.json",
+    "key": "models.B0_s42.ort_CUDAExecutionProvider.pixels_with_different_sign"
+   },
+   "fmt": "d",
+   "docs": [
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### D2.",
+     "anchor": "수치(CUDA"
+    }
+   ]
+  },
+  {
+   "id": "deploy.E1.parameters",
+   "group": "deploy",
+   "item": "E1 파라미터",
+   "grade": "MEASURED, 단일 실행",
+   "value": "24,436,369",
+   "source": {
+    "file": "results/deploy.json",
+    "key": "models.E1_s42.parameters"
+   },
+   "fmt": ",d",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.4",
+     "anchor": "| E1 |",
+     "col": 1
+    }
+   ]
+  },
+  {
+   "id": "deploy.E1.onnx_mb",
+   "group": "deploy",
+   "item": "E1 ONNX MB",
+   "grade": "MEASURED, 단일 실행",
+   "value": "97.7",
+   "source": {
+    "file": "results/deploy.json",
+    "key": "models.E1_s42.onnx_mb"
+   },
+   "fmt": ".1f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.4",
+     "anchor": "| E1 |",
+     "col": 2
+    }
+   ]
+  },
+  {
+   "id": "deploy.E1.pytorch_fp32.host.mean_ms",
+   "group": "deploy",
+   "item": "E1 PyTorch FP32 ms",
+   "grade": "MEASURED, 단일 실행",
+   "value": "7.75",
+   "source": {
+    "file": "results/deploy.json",
+    "key": "models.E1_s42.pytorch_fp32.host.mean_ms"
+   },
+   "fmt": ".2f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.4",
+     "anchor": "| E1 |",
+     "col": 3
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### D1.",
+     "anchor": "수치(forward"
+    }
+   ]
+  },
+  {
+   "id": "deploy.E1.pytorch_fp16_autocast.host.mean_ms",
+   "group": "deploy",
+   "item": "E1 FP16 ms",
+   "grade": "MEASURED, 단일 실행",
+   "value": "8.53",
+   "source": {
+    "file": "results/deploy.json",
+    "key": "models.E1_s42.pytorch_fp16_autocast.host.mean_ms"
+   },
+   "fmt": ".2f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.4",
+     "anchor": "| E1 |",
+     "col": 4
+    }
+   ]
+  },
+  {
+   "id": "deploy.E1.ort_CUDAExecutionProvider.host.mean_ms",
+   "group": "deploy",
+   "item": "E1 ONNX Runtime ms",
+   "grade": "MEASURED, 단일 실행",
+   "value": "6.08",
+   "source": {
+    "file": "results/deploy.json",
+    "key": "models.E1_s42.ort_CUDAExecutionProvider.host.mean_ms"
+   },
+   "fmt": ".2f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.4",
+     "anchor": "| E1 |",
+     "col": 5
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### D1.",
+     "anchor": "수치(forward"
+    }
+   ]
+  },
+  {
+   "id": "deploy.E1.dice",
+   "group": "deploy",
+   "item": "E1 test Dice (seed 42)",
+   "grade": "MEASURED, 단일 실행",
+   "value": "0.7843",
+   "source": {
+    "file": "results/ablation.csv",
+    "key": "run=E1,seed=42|test_dice"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.4",
+     "anchor": "| E1 |",
+     "col": 6
+    }
+   ]
+  },
+  {
+   "id": "deploy.E1.logit",
+   "group": "deploy",
+   "item": "E1 ONNX(CUDA) 로짓 최대 절대오차",
+   "grade": "MEASURED, 단일 실행",
+   "value": "0.0235",
+   "source": {
+    "file": "results/deploy.json",
+    "key": "models.E1_s42.ort_CUDAExecutionProvider.max_abs_logit_diff"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### D2.",
+     "anchor": "수치(CUDA"
+    }
+   ]
+  },
+  {
+   "id": "deploy.E1.sign",
+   "group": "deploy",
+   "item": "E1 부호가 다른 화소 수",
+   "grade": "MEASURED, 단일 실행",
+   "value": "11",
+   "source": {
+    "file": "results/deploy.json",
+    "key": "models.E1_s42.ort_CUDAExecutionProvider.pixels_with_different_sign"
+   },
+   "fmt": "d",
+   "docs": [
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### D2.",
+     "anchor": "수치(CUDA"
+    }
+   ]
+  },
+  {
+   "id": "deploy.M1.parameters",
+   "group": "deploy",
+   "item": "M1 파라미터",
+   "grade": "MEASURED, 단일 실행",
+   "value": "6,628,945",
+   "source": {
+    "file": "results/deploy.json",
+    "key": "models.M1_s42.parameters"
+   },
+   "fmt": ",d",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.4",
+     "anchor": "| M1 |",
+     "col": 1
+    }
+   ]
+  },
+  {
+   "id": "deploy.M1.onnx_mb",
+   "group": "deploy",
+   "item": "M1 ONNX MB",
+   "grade": "MEASURED, 단일 실행",
+   "value": "26.5",
+   "source": {
+    "file": "results/deploy.json",
+    "key": "models.M1_s42.onnx_mb"
+   },
+   "fmt": ".1f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.4",
+     "anchor": "| M1 |",
+     "col": 2
+    }
+   ]
+  },
+  {
+   "id": "deploy.M1.pytorch_fp32.host.mean_ms",
+   "group": "deploy",
+   "item": "M1 PyTorch FP32 ms",
+   "grade": "MEASURED, 단일 실행",
+   "value": "9.14",
+   "source": {
+    "file": "results/deploy.json",
+    "key": "models.M1_s42.pytorch_fp32.host.mean_ms"
+   },
+   "fmt": ".2f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.4",
+     "anchor": "| M1 |",
+     "col": 3
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### D1.",
+     "anchor": "수치(forward"
+    }
+   ]
+  },
+  {
+   "id": "deploy.M1.pytorch_fp16_autocast.host.mean_ms",
+   "group": "deploy",
+   "item": "M1 FP16 ms",
+   "grade": "MEASURED, 단일 실행",
+   "value": "12.16",
+   "source": {
+    "file": "results/deploy.json",
+    "key": "models.M1_s42.pytorch_fp16_autocast.host.mean_ms"
+   },
+   "fmt": ".2f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.4",
+     "anchor": "| M1 |",
+     "col": 4
+    }
+   ]
+  },
+  {
+   "id": "deploy.M1.ort_CUDAExecutionProvider.host.mean_ms",
+   "group": "deploy",
+   "item": "M1 ONNX Runtime ms",
+   "grade": "MEASURED, 단일 실행",
+   "value": "5.12",
+   "source": {
+    "file": "results/deploy.json",
+    "key": "models.M1_s42.ort_CUDAExecutionProvider.host.mean_ms"
+   },
+   "fmt": ".2f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.4",
+     "anchor": "| M1 |",
+     "col": 5
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### D1.",
+     "anchor": "수치(forward"
+    }
+   ]
+  },
+  {
+   "id": "deploy.M1.dice",
+   "group": "deploy",
+   "item": "M1 test Dice (seed 42)",
+   "grade": "MEASURED, 단일 실행",
+   "value": "0.7861",
+   "source": {
+    "file": "results/ablation.csv",
+    "key": "run=M1,seed=42|test_dice"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.4",
+     "anchor": "| M1 |",
+     "col": 6
+    }
+   ]
+  },
+  {
+   "id": "deploy.M1.logit",
+   "group": "deploy",
+   "item": "M1 ONNX(CUDA) 로짓 최대 절대오차",
+   "grade": "MEASURED, 단일 실행",
+   "value": "0.0553",
+   "source": {
+    "file": "results/deploy.json",
+    "key": "models.M1_s42.ort_CUDAExecutionProvider.max_abs_logit_diff"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### D2.",
+     "anchor": "수치(CUDA"
+    }
+   ]
+  },
+  {
+   "id": "deploy.M1.sign",
+   "group": "deploy",
+   "item": "M1 부호가 다른 화소 수",
+   "grade": "MEASURED, 단일 실행",
+   "value": "11",
+   "source": {
+    "file": "results/deploy.json",
+    "key": "models.M1_s42.ort_CUDAExecutionProvider.pixels_with_different_sign"
+   },
+   "fmt": "d",
+   "docs": [
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### D2.",
+     "anchor": "수치(CUDA"
+    }
+   ]
+  },
+  {
+   "id": "carla.multi",
+   "group": "carla",
+   "item": "CARLA val DiceMulti",
+   "grade": "MEASURED, 단일 실행",
+   "value": "0.9238",
+   "source": {
+    "file": "results/carla/val.json",
+    "key": "val.dice_multi"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "## 3.",
+     "anchor": "CARLA 3클래스"
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### C1.",
+     "anchor": "수치:"
+    }
+   ]
+  },
+  {
+   "id": "carla.lane",
+   "group": "carla",
+   "item": "CARLA 차선 두 클래스 평균 Dice",
+   "grade": "MEASURED, 단일 실행",
+   "value": "0.8865",
+   "source": {
+    "file": "results/carla/val.json",
+    "key": "val.dice_lane_mean"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "## 3.",
+     "anchor": "CARLA 3클래스"
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### C1.",
+     "anchor": "수치:"
+    }
+   ]
+  },
+  {
+   "id": "carla.val",
+   "group": "carla",
+   "item": "CARLA val 장수",
+   "grade": "MEASURED, 단일 실행",
+   "value": "129",
+   "source": {
+    "file": "results/carla/split.json",
+    "key": "val"
+   },
+   "fmt": "d",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "## 3.",
+     "anchor": "CARLA 3클래스"
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### C1.",
+     "anchor": "수치:"
+    }
+   ]
+  },
+  {
+   "id": "carla.near",
+   "group": "carla",
+   "item": "val 중 학습 프레임 5프레임 이내",
+   "grade": "MEASURED, 단일 실행",
+   "value": "101",
+   "source": {
+    "file": "results/carla/split.json",
+    "key": "val_nearest_fit_frame_gap.within_5_frames"
+   },
+   "fmt": "d",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "## 3.",
+     "anchor": "CARLA 3클래스"
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### C1.",
+     "anchor": "수치:"
+    }
+   ]
+  },
+  {
+   "id": "fail.B0.먼 차선",
+   "group": "carla",
+   "item": "B0 하위 36장 태그 「먼 차선」",
+   "grade": "MEASURED, AI 판정(사람 검토 전)",
+   "value": "26",
+   "source": {
+    "file": "results/failures/summary.json",
+    "key": "runs.B0_s42.tags.먼 차선"
+   },
+   "fmt": "d",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "## 3.",
+     "anchor": "| 먼 차선 |",
+     "col": 1
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### B4.",
+     "anchor": "수치(B0"
+    }
+   ]
+  },
+  {
+   "id": "fail.L1.먼 차선",
+   "group": "carla",
+   "item": "L1 하위 36장 태그 「먼 차선」",
+   "grade": "MEASURED, AI 판정(사람 검토 전)",
+   "value": "24",
+   "source": {
+    "file": "results/failures/summary.json",
+    "key": "runs.L1_s42.tags.먼 차선"
+   },
+   "fmt": "d",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "## 3.",
+     "anchor": "| 먼 차선 |",
+     "col": 2
+    }
+   ]
+  },
+  {
+   "id": "fail.B0.바랜 노면",
+   "group": "carla",
+   "item": "B0 하위 36장 태그 「바랜 노면」",
+   "grade": "MEASURED, AI 판정(사람 검토 전)",
+   "value": "20",
+   "source": {
+    "file": "results/failures/summary.json",
+    "key": "runs.B0_s42.tags.바랜 노면"
+   },
+   "fmt": "d",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "## 3.",
+     "anchor": "| 바랜 노면 |",
+     "col": 1
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### B4.",
+     "anchor": "수치(B0"
+    }
+   ]
+  },
+  {
+   "id": "fail.L1.바랜 노면",
+   "group": "carla",
+   "item": "L1 하위 36장 태그 「바랜 노면」",
+   "grade": "MEASURED, AI 판정(사람 검토 전)",
+   "value": "20",
+   "source": {
+    "file": "results/failures/summary.json",
+    "key": "runs.L1_s42.tags.바랜 노면"
+   },
+   "fmt": "d",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "## 3.",
+     "anchor": "| 바랜 노면 |",
+     "col": 2
+    }
+   ]
+  },
+  {
+   "id": "fail.B0.가림",
+   "group": "carla",
+   "item": "B0 하위 36장 태그 「가림」",
+   "grade": "MEASURED, AI 판정(사람 검토 전)",
+   "value": "20",
+   "source": {
+    "file": "results/failures/summary.json",
+    "key": "runs.B0_s42.tags.가림"
+   },
+   "fmt": "d",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "## 3.",
+     "anchor": "| 가림 |",
+     "col": 1
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### B4.",
+     "anchor": "수치(B0"
+    }
+   ]
+  },
+  {
+   "id": "fail.L1.가림",
+   "group": "carla",
+   "item": "L1 하위 36장 태그 「가림」",
+   "grade": "MEASURED, AI 판정(사람 검토 전)",
+   "value": "21",
+   "source": {
+    "file": "results/failures/summary.json",
+    "key": "runs.L1_s42.tags.가림"
+   },
+   "fmt": "d",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "## 3.",
+     "anchor": "| 가림 |",
+     "col": 2
+    }
+   ]
+  },
+  {
+   "id": "fail.B0.라벨 차이",
+   "group": "carla",
+   "item": "B0 하위 36장 태그 「라벨 차이」",
+   "grade": "MEASURED, AI 판정(사람 검토 전)",
+   "value": "24",
+   "source": {
+    "file": "results/failures/summary.json",
+    "key": "runs.B0_s42.tags.라벨 차이"
+   },
+   "fmt": "d",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "## 3.",
+     "anchor": "| 라벨 차이 |",
+     "col": 1
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### B4.",
+     "anchor": "수치(B0"
+    }
+   ]
+  },
+  {
+   "id": "fail.L1.라벨 차이",
+   "group": "carla",
+   "item": "L1 하위 36장 태그 「라벨 차이」",
+   "grade": "MEASURED, AI 판정(사람 검토 전)",
+   "value": "22",
+   "source": {
+    "file": "results/failures/summary.json",
+    "key": "runs.L1_s42.tags.라벨 차이"
+   },
+   "fmt": "d",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "## 3.",
+     "anchor": "| 라벨 차이 |",
+     "col": 2
+    }
+   ]
+  },
+  {
+   "id": "fail.B0.기타",
+   "group": "carla",
+   "item": "B0 하위 36장 태그 「기타」",
+   "grade": "MEASURED, AI 판정(사람 검토 전)",
+   "value": "2",
+   "source": {
+    "file": "results/failures/summary.json",
+    "key": "runs.B0_s42.tags.기타"
+   },
+   "fmt": "d",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "## 3.",
+     "anchor": "| 기타 |",
+     "col": 1
+    }
+   ]
+  },
+  {
+   "id": "fail.L1.기타",
+   "group": "carla",
+   "item": "L1 하위 36장 태그 「기타」",
+   "grade": "MEASURED, AI 판정(사람 검토 전)",
+   "value": "4",
+   "source": {
+    "file": "results/failures/summary.json",
+    "key": "runs.L1_s42.tags.기타"
+   },
+   "fmt": "d",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "## 3.",
+     "anchor": "| 기타 |",
+     "col": 2
+    }
+   ]
+  },
+  {
+   "id": "v1.accuracy",
+   "group": "verify",
+   "item": "V1 |ΔAcc|",
+   "grade": "MEASURED, 단일 실행",
+   "value": "0.000004",
+   "source": {
+    "op": "abs",
+    "args": [
+     {
+      "file": "results/verification/tusimple_e2e.json",
+      "key": "result.delta.accuracy"
+     }
+    ]
+   },
+   "fmt": ".6f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "## 4.",
+     "anchor": "V1 예측 경로 재현"
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### E1.",
+     "anchor": "수치(MEASURED"
+    }
+   ]
+  },
+  {
+   "id": "v1.fp",
+   "group": "verify",
+   "item": "V1 |ΔFP|",
+   "grade": "MEASURED, 단일 실행",
+   "value": "0.00009",
+   "source": {
+    "op": "abs",
+    "args": [
+     {
+      "file": "results/verification/tusimple_e2e.json",
+      "key": "result.delta.fp"
+     }
+    ]
+   },
+   "fmt": ".5f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "## 4.",
+     "anchor": "V1 예측 경로 재현"
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### E1.",
+     "anchor": "수치(MEASURED"
+    }
+   ]
+  },
+  {
+   "id": "v1.fn",
+   "group": "verify",
+   "item": "V1 |ΔFN|",
+   "grade": "MEASURED, 단일 실행",
+   "value": "0.00000",
+   "source": {
+    "op": "abs",
+    "args": [
+     {
+      "file": "results/verification/tusimple_e2e.json",
+      "key": "result.delta.fn"
+     }
+    ]
+   },
+   "fmt": ".5f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "## 4.",
+     "anchor": "V1 예측 경로 재현"
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### E1.",
+     "anchor": "수치(MEASURED"
+    }
+   ]
+  },
+  {
+   "id": "v1.verdict",
+   "group": "verify",
+   "item": "V1 판정",
+   "grade": "MEASURED",
+   "value": "일치",
+   "source": {
+    "file": "results/verification/tusimple_e2e.json",
+    "key": "result.verdict"
+   },
+   "fmt": "s",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "## 4.",
+     "anchor": "V1 예측 경로 재현"
+    }
+   ]
+  },
+  {
+   "id": "v2.max",
+   "group": "verify",
+   "item": "V2 |ΔF1| 최대",
+   "grade": "MEASURED, 단일 실행",
+   "value": "0.0013",
+   "source": {
+    "file": "results/verification/culane_metric_crosscheck.json",
+    "key": "result.max_abs_delta_f1"
+   },
+   "fmt": ".4f",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "## 4.",
+     "anchor": "V2 F1 교차 확인"
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### E1.",
+     "anchor": "수치(MEASURED"
+    }
+   ]
+  },
+  {
+   "id": "v2.verdict",
+   "group": "verify",
+   "item": "V2 판정",
+   "grade": "MEASURED",
+   "value": "일치",
+   "source": {
+    "file": "results/verification/culane_metric_crosscheck.json",
+    "key": "result.verdict"
+   },
+   "fmt": "s",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "## 4.",
+     "anchor": "V2 F1 교차 확인"
+    }
+   ]
+  },
+  {
+   "id": "kaggle.public",
+   "group": "external",
+   "item": "Kaggle Public (마감 후)",
+   "grade": "RECORDED",
+   "value": "0.75676",
+   "note": "Kaggle 제출 화면 기록 (`../lane-segmentation/README.md`)",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "## 1.",
+     "anchor": "기존 Kaggle 점수는"
+    }
+   ]
+  },
+  {
+   "id": "kaggle.private",
+   "group": "external",
+   "item": "Kaggle Private (마감 후)",
+   "grade": "RECORDED",
+   "value": "0.75864",
+   "note": "Kaggle 제출 화면 기록 (`../lane-segmentation/README.md`)",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "## 1.",
+     "anchor": "기존 Kaggle 점수는"
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### A2.",
+     "anchor": "수치:"
+    }
+   ]
+  },
+  {
+   "id": "paper.low",
+   "group": "external",
+   "item": "논문 TuSimple Acc 범위 하한 % (ENet)",
+   "grade": "EXTERNAL",
+   "value": "93.02",
+   "note": "`results/tusimple_comparison.md`에 적은 원문 위치 (SAD 논문 Table 2)",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.1",
+     "anchor": "논문 수치(Acc"
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### A2.",
+     "anchor": "수치:"
+    }
+   ]
+  },
+  {
+   "id": "paper.high",
+   "group": "external",
+   "item": "논문 TuSimple Acc 범위 상한 % (ENet-SAD)",
+   "grade": "EXTERNAL",
+   "value": "96.64",
+   "note": "`results/tusimple_comparison.md`에 적은 원문 위치 (SAD 논문 Table 2)",
+   "docs": [
+    {
+     "doc": "README.md",
+     "section": "### 2.1",
+     "anchor": "논문 수치(Acc"
+    },
+    {
+     "doc": "docs/DECK_SUMMARY.md",
+     "section": "### A2.",
+     "anchor": "수치:"
+    }
+   ]
+  }
+ ],
+ "allow": [
+  {
+   "doc": "README.md",
+   "token": "0.010",
+   "reason": "사전 등록 문턱"
+  },
+  {
+   "doc": "docs/DECK_SUMMARY.md",
+   "token": "0.010",
+   "reason": "사전 등록 문턱"
+  },
+  {
+   "doc": "README.md",
+   "token": "0.35",
+   "reason": "사전 고정 τ"
+  },
+  {
+   "doc": "docs/DECK_SUMMARY.md",
+   "token": "0.35",
+   "reason": "사전 고정 τ"
+  },
+  {
+   "doc": "docs/DECK_SUMMARY.md",
+   "token": "0.30",
+   "reason": "선택 τ 설정값"
+  },
+  {
+   "doc": "README.md",
+   "token": "3.12",
+   "reason": "Python 버전"
+  }
+ ]
+}

@@ -72,7 +72,7 @@ Phase 0~3·5의 작업은 별도 저장소에서 한 뒤 이력을 보존해 이
 - **질문:** TuSimple로만 학습한 B0·E1이 CULane에서 추가 학습 없이 얼마나 동작하는가?
 - **한 일:** test 34,680장 예측, 범주별 F1(비공식 재구현), seed 3개.
 - **미리 정한 규칙:** [culane_preregistration.md](culane_preregistration.md)를 결과 전에 커밋(`1815a9a`). E1의 seed 3개가 모두 B0보다 낮으면 「E1이 낮음」.
-- **결과:** 전체 F1 B0 0.1547 ± 0.0333, E1 0.0886 ± 0.0252 → 「E1이 낮음」(간격 0.0063). night F1은 두 모델 모두 0.003 미만.
+- **결과:** 전체 F1 B0 0.1547 ± 0.0333, E1 0.0886 ± 0.0252 → 「E1이 낮음」(간격 0.0062). night F1은 두 모델 모두 0.003 미만.
 - **실패·특이사항:** 재부팅과 Git Bash 오류로 중단됐고, 완전성과 해시를 확인한 예측은 다시 쓰고 나머지를 실행했다. 31장은 좌표 GT가 비어 있는데 마스크에는 차선이 있었다. CULane 미세조정은 하지 않았다(PLANNED).
 - **근거:** [culane_results.md](culane_results.md), `results/culane/`, 커밋 `1815a9a` `d4f7714` `60c5aa5` `038b42a`, [PR #4](https://github.com/junkwon0825/Autonomous-Driving/pull/4)(`17ca97c`).
 

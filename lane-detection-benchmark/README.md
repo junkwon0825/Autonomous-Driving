@@ -75,7 +75,8 @@ Kaggle 대회 데이터는 TuSimple이었다([docs/dataset_identity.md](docs/dat
 | crossroad (FP 개수) | 3,122 | 1184 | 1899 |
 
 - 전체 Recall은 B0 0.1035, E1 0.0575다(Precision 0.3295 / 0.1945). 놓침이 지배적이다.
-- 사전 등록 판정: 전체 F1에서 E1의 seed 3개가 모두 B0보다 낮아 「E1이 낮음」. 다만 E1 최고와 B0 최저의 간격은 0.0063이다.
+- 사전 등록 판정: 전체 F1에서 E1의 seed 3개가 모두 B0보다 낮아 「E1이 낮음」. 다만 E1 최고와 B0 최저의 간격은 0.0062이다.
+- H1(기술 통계, 성과로 주장하지 않음): F1 최하위 4개 범주가 {night, no_line, shadow, dazzle_light}와 겹친 수는 B0 4개, E1 4개다.
 - 해석과 점검: [docs/culane_results.md](docs/culane_results.md).
 
 ### 2.4 배포 (단일 실행, RTX 4060 Laptop, batch 1, 288×512, 모델 forward만)
