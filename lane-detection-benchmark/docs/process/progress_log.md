@@ -21,3 +21,5 @@
 - 2026-12-10 [main] V2 실행: 「일치」(최대 |ΔF1| 0.0013). 31장 처리 확인(위임 없음)
 - 2026-12-10 [deep-reasoner] docs/conclusions.md에 CULane·검증(V1·V2) 절과 최종 결론 갱신 작성 위임
 - 2026-12-10 [main] D1 수치 대조(claims.json·verify_claims.py·test_claims.py)·EVIDENCE 생성. H2 간격 0.0063→0.0062 불일치 발견·문서 정정(위임 없음)
+- 2026-12-10 [verifier] push 전 V1·V2·claims·문서·커밋 대상 독립 검증 위임
+- 2026-12-10 [main] verifier 지적 6건 반영: 대조기에 라벨+값 패턴, V1 범위 문구, README 경고 목록, JOURNEY 표현

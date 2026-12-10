@@ -72,7 +72,7 @@ Phase 0~3·5의 작업은 별도 저장소에서 한 뒤 이력을 보존해 이
 - **질문:** TuSimple로만 학습한 B0·E1이 CULane에서 추가 학습 없이 얼마나 동작하는가?
 - **한 일:** test 34,680장 예측, 범주별 F1(비공식 재구현), seed 3개.
 - **미리 정한 규칙:** [culane_preregistration.md](culane_preregistration.md)를 결과 전에 커밋(`1815a9a`). E1의 seed 3개가 모두 B0보다 낮으면 「E1이 낮음」.
-- **결과:** 전체 F1 B0 0.1547 ± 0.0333, E1 0.0886 ± 0.0252 → 「E1이 낮음」(간격 0.0062). night F1은 두 모델 모두 0.003 미만.
+- **결과:** 전체 F1 B0 0.1547 ± 0.0333, E1 0.0886 ± 0.0252 → 「E1이 낮음」(간격 0.0062). night F1 평균은 두 모델 모두 0.003 미만.
 - **실패·특이사항:** 재부팅과 Git Bash 오류로 중단됐고, 완전성과 해시를 확인한 예측은 다시 쓰고 나머지를 실행했다. 31장은 좌표 GT가 비어 있는데 마스크에는 차선이 있었다. CULane 미세조정은 하지 않았다(PLANNED).
 - **근거:** [culane_results.md](culane_results.md), `results/culane/`, 커밋 `1815a9a` `d4f7714` `60c5aa5` `038b42a`, [PR #4](https://github.com/junkwon0825/Autonomous-Driving/pull/4)(`17ca97c`).
 
@@ -86,7 +86,7 @@ Phase 0~3·5의 작업은 별도 저장소에서 한 뒤 이력을 보존해 이
 
 ## 3. 예상과 달랐던 것
 
-1. **선택 split 1등이 test에서 가장 낮았다.** 0531에서 가장 높던 L1은 seed 3개 평균 test Dice가 네 설정(B0·E1·L1·T1) 중 가장 낮았다. B0의 seed 간 0531 Dice 범위(0.0109)가 효과 문턱(0.010)과 같은 크기였다.
+1. **선택 split 1등이 seed 3개 비교에서 test Dice가 가장 낮았다.** 0531에서 가장 높던 L1은 seed 3개 평균 test Dice가 네 설정(B0·E1·L1·T1) 중 가장 낮았다. B0의 seed 간 0531 Dice 범위(0.0109)가 효과 문턱(0.010)과 같은 크기였다.
 2. **다섯 변경 중 기준을 넘은 것이 0개였다.** 백본, 손실, 해상도, TTA 모두 「차이 불명」이었다. 「효과가 없다」가 증명된 것은 아니다.
 3. **사전학습 인코더를 쓴 E1이 일반화에 도움이 되지 않았다.** TuSimple에서 차선 FN이 낮았던 E1이 CULane에서는 B0보다 낮았다. E1은 구조·정규화도 함께 바꾼 비교라 사전학습이 원인이라고 말할 수 없다.
 4. **CULane 전체 F1이 0.15 안팎(B0)에 그쳤다.** 미리 적은 어려운 범주(night, shadow, no_line, dazzle_light)가 실제로 가장 낮았지만, 쉬운 normal도 0.30 수준이었다.
@@ -100,7 +100,7 @@ Phase 0~3·5의 작업은 별도 저장소에서 한 뒤 이력을 보존해 이
 | 개봉 전 점검 | 누수·판정 코드·예상 밖 결과를 별도 에이전트가 점검, 지적 반영 후 개봉 | [pre_unseal_check.md](pre_unseal_check.md), `836790d` |
 | 독립 검증 | 작업에 참여하지 않은 에이전트가 문서 수치를 원본 파일에서 다시 계산 | [verification.md](verification.md) |
 | 좌표 변환 눈 확인 | CULane normal 범주 6장에서 예측 좌표를 2026-12-10 대화에서 확인. 이미지는 라이선스 때문에 커밋하지 않아 저장소에 산출물이 없다 | — |
-| V1 | CULane 예측 경로를 TuSimple에 적용해 기존 수치 재현. CULane 좌표 역변환은 범위 밖 | `results/verification/tusimple_e2e.json` |
+| V1 | CULane 예측 경로를 TuSimple에 적용해 기존 수치 재현. CULane 전용 패딩·좌표 역변환·h_samples는 범위 밖 | `results/verification/tusimple_e2e.json` |
 | V2 | CULane F1을 CLRNet 구현과 대조. 공식 C++ 도구는 아님 | `results/verification/culane_metric_crosscheck.md` |
 | 수치 대조 | `python scripts/verify_claims.py` (pytest에 연결) | `results/claims.json` |
 

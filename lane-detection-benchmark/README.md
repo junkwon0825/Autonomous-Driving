@@ -105,9 +105,9 @@ Kaggle 대회 데이터는 TuSimple이었다([docs/dataset_identity.md](docs/dat
 ## 4. 검증
 
 - **사전 등록·test 1회:** 선택 파일을 커밋한 뒤에만 test가 실행된다. 개봉 전에 별도 점검을 했다([docs/pre_unseal_check.md](docs/pre_unseal_check.md)).
-- **V1 예측 경로 재현:** CULane 예측 코드(전처리·추론·임계값)를 TuSimple test에 그대로 적용했다. 기존 B0 seed 42 값과의 차이는 |ΔAcc| 0.000004, |ΔFP| 0.00009, |ΔFN| 0.00000 → 「일치」. CULane 전용 좌표 역변환은 이 검사에 들어가지 않는다([results/verification/tusimple_e2e.json](results/verification/tusimple_e2e.json)).
+- **V1 예측 경로 재현:** CULane 예측 코드(전처리·추론·임계값)를 TuSimple test에 그대로 적용했다. 기존 B0 seed 42 값과의 차이는 |ΔAcc| 0.000004, |ΔFP| 0.00009, |ΔFN| 0.00000 → 「일치」. CULane 전용 처리(위쪽 검은 띠 패딩과 그 잘라내기, 좌표 역변환, 고정 h_samples)는 크기가 달라 이 검사에 들어가지 않는다([results/verification/tusimple_e2e.json](results/verification/tusimple_e2e.json)).
 - **V2 F1 교차 확인:** 같은 예측(B0 seed 42)을 CLRNet의 Python 구현으로도 채점했다. 범주별·전체 |ΔF1| 최대 0.0013 → 「일치」. 공식 C++ 도구와의 대조는 아니다([results/verification/culane_metric_crosscheck.md](results/verification/culane_metric_crosscheck.md)).
-- **문서 수치 대조:** `python scripts/verify_claims.py`가 이 README와 덱 요약의 수치를 결과 파일에서 다시 읽어 비교한다.
+- **문서 수치 대조:** `python scripts/verify_claims.py`가 이 README와 덱 요약의 수치를 결과 파일에서 다시 읽어 비교한다. JOURNEY·결론 문서의 수치와, 항목으로 등록하지 않은 쉼표 없는 정수는 대조 범위 밖이다.
 
 ## 5. 한계
 
@@ -126,7 +126,7 @@ Kaggle 대회 데이터는 TuSimple이었다([docs/dataset_identity.md](docs/dat
 
 데이터(`data/`)와 체크포인트(`experiments/`)는 저장소에 없다. Windows, Python 3.12, 아래는 Git Bash 문법이다.
 
-주의: `check_identity.py`, `make_gt_masks.py`, `check_leakage.py`, `summarize.py`, `deploy.py`는 옵션(`--help` 포함)을 보지 않고 바로 실행해 결과 파일을 다시 쓴다.
+주의: `check_identity.py`, `make_gt_masks.py`, `check_leakage.py`, `summarize.py`, `summarize_culane.py`, `check_culane_data.py`, `posthoc_by_folder.py`, `deploy.py`, `run_carla.py`, `make_carla_notebook.py`, `verify_e2e_tusimple.py`, `verify_culane_metric.py`는 옵션(`--help` 포함)을 보지 않고 바로 실행한다. 대부분 결과 파일을 다시 쓴다.
 
 ```bash
 # 환경

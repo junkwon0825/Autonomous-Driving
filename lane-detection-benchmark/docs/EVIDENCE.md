@@ -6,6 +6,7 @@
 
 등급: MEASURED(이 저장소에서 실행) · RECORDED(기존 기록) · EXTERNAL(논문 등 외부) · PLANNED(미실시).
 「파일 대조」는 결과 파일의 값을 다시 읽어 비교했다는 뜻이다. RECORDED·EXTERNAL은 파일 대조 불가이며 출처만 적는다.
+자동 대조 범위는 README.md와 docs/DECK_SUMMARY.md다. JOURNEY·conclusions·EXPERIMENTS의 수치는 들어가지 않는다.
 
 ## 데이터 동일성과 분할
 

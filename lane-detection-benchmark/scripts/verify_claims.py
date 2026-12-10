@@ -5,8 +5,9 @@ python scripts/verify_claims.py --write-evidence # docs/EVIDENCE.md 를 results/
 
 항목마다 두 가지를 본다.
   1) 결과 파일에서 키 경로로 읽은 값을 서식에 맞춘 문자열 == claims.json 의 value
-  2) 문서의 지정한 위치(절 + 줄, 표는 칸까지)에 value 가 있다
+  2) 문서의 지정한 위치(절 + 줄)에서, 표는 칸에, 산문은 라벨과 함께(pattern, 예: "E1 {v} ms") value 가 있다
 추가로 README.md·docs/DECK_SUMMARY.md 의 소수점·천 단위 수치 가운데 어느 항목에도 걸리지 않은 것이 있으면 FAIL.
+한계: README·DECK_SUMMARY 만 본다. 쉼표 없는 정수는 항목으로 등록한 것만 검사한다.
 RECORDED·EXTERNAL 은 파일 대조를 하지 않고 문서에 있는지만 보며 「파일 대조 불가」로 표시한다.
 """
 import argparse
@@ -120,8 +121,9 @@ def locate(location, value):
         if location["col"] >= len(cells):
             return number, f"{location['doc']}:{number}: 칸 {location['col']} 없음"
         line = cells[location["col"]]
-    if not contains(line, value):
-        return number, f"{location['doc']}:{number}: '{value}' 없음 (실제: {line.strip()[:80]})"
+    expected = location.get("pattern", "{v}").replace("{v}", value)
+    if not contains(line, expected):
+        return number, f"{location['doc']}:{number}: '{expected}' 없음 (실제: {line.strip()[:80]})"
     return number, None
 
 
@@ -171,7 +173,8 @@ def evidence(claims):
              "한 번에 확인: `python scripts/verify_claims.py` (저장소의 결과 파일만 읽는다. GPU·데이터 불필요)", "",
              "이 파일은 `results/claims.json`에서 `python scripts/verify_claims.py --write-evidence`로 만든다. 직접 고치지 않는다.", "",
              "등급: MEASURED(이 저장소에서 실행) · RECORDED(기존 기록) · EXTERNAL(논문 등 외부) · PLANNED(미실시).",
-             "「파일 대조」는 결과 파일의 값을 다시 읽어 비교했다는 뜻이다. RECORDED·EXTERNAL은 파일 대조 불가이며 출처만 적는다.", ""]
+             "「파일 대조」는 결과 파일의 값을 다시 읽어 비교했다는 뜻이다. RECORDED·EXTERNAL은 파일 대조 불가이며 출처만 적는다.",
+             "자동 대조 범위는 README.md와 docs/DECK_SUMMARY.md다. JOURNEY·conclusions·EXPERIMENTS의 수치는 들어가지 않는다.", ""]
     for group in claims["groups"]:
         lines += [f"## {group['title']}", "",
                   f"- 만든 스크립트·명령: {group['command']}",

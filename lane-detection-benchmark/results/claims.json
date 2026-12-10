@@ -66,12 +66,14 @@
     {
      "doc": "README.md",
      "section": "## 1.",
-     "anchor": "파일 이름이 TuSimple 라벨과 일치"
+     "anchor": "파일 이름이 TuSimple 라벨과 일치",
+     "pattern": "학습 {v}장의"
     },
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### A1.",
-     "anchor": "수치:"
+     "anchor": "수치:",
+     "pattern": "학습 {v}장"
     }
    ]
   },
@@ -90,12 +92,14 @@
     {
      "doc": "README.md",
      "section": "## 1.",
-     "anchor": "파일 이름이 TuSimple 라벨과 일치"
+     "anchor": "파일 이름이 TuSimple 라벨과 일치",
+     "pattern": "평균 Dice {v}"
     },
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### A1.",
-     "anchor": "수치:"
+     "anchor": "수치:",
+     "pattern": "평균 Dice {v}"
     }
    ]
   },
@@ -114,17 +118,20 @@
     {
      "doc": "README.md",
      "section": "## 1.",
-     "anchor": "TuSimple test와 1:1"
+     "anchor": "TuSimple test와 1:1",
+     "pattern": "test {v}장"
     },
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### A1.",
-     "anchor": "수치:"
+     "anchor": "수치:",
+     "pattern": "test {v}장"
     },
     {
      "doc": "README.md",
      "section": "### 2.1",
-     "anchor": "TuSimple 공식 지표 (test"
+     "anchor": "TuSimple 공식 지표 (test",
+     "pattern": "test {v}장"
     }
    ]
   },
@@ -149,7 +156,8 @@
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### B1.",
-     "anchor": "수치:"
+     "anchor": "수치:",
+     "pattern": "학습 {v} /"
     }
    ]
   },
@@ -174,7 +182,8 @@
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### B1.",
-     "anchor": "수치:"
+     "anchor": "수치:",
+     "pattern": "선택 {v} /"
     }
    ]
   },
@@ -199,7 +208,8 @@
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### B1.",
-     "anchor": "수치:"
+     "anchor": "수치:",
+     "pattern": "보고 {v}"
     }
    ]
   },
@@ -218,7 +228,8 @@
     {
      "doc": "README.md",
      "section": "## 5.",
-     "anchor": "TuSimple test 0601 폴더는"
+     "anchor": "TuSimple test 0601 폴더는",
+     "pattern": "({v}장 모두"
     }
    ]
   },
@@ -243,7 +254,8 @@
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### A2.",
-     "anchor": "수치:"
+     "anchor": "수치:",
+     "pattern": "Acc {v} /"
     }
    ]
   },
@@ -268,7 +280,8 @@
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### A2.",
-     "anchor": "수치:"
+     "anchor": "수치:",
+     "pattern": "FP {v} /"
     }
    ]
   },
@@ -293,7 +306,8 @@
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### A2.",
-     "anchor": "수치:"
+     "anchor": "수치:",
+     "pattern": "FN {v},"
     }
    ]
   },
@@ -318,7 +332,8 @@
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### A2.",
-     "anchor": "수치:"
+     "anchor": "수치:",
+     "pattern": "0.30에서는 {v}"
     }
    ]
   },
@@ -337,12 +352,14 @@
     {
      "doc": "README.md",
      "section": "### 2.1",
-     "anchor": "사전 고정 τ 0.35에서의"
+     "anchor": "사전 고정 τ 0.35에서의",
+     "pattern": "test Dice는 {v}"
     },
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### A2.",
-     "anchor": "수치:"
+     "anchor": "수치:",
+     "pattern": "test Dice {v} (사전 고정"
     }
    ]
   },
@@ -362,7 +379,8 @@
      "doc": "README.md",
      "section": "### 2.1",
      "anchor": "| B0 ",
-     "col": 2
+     "col": 2,
+     "pattern": "{v} ±"
     }
    ]
   },
@@ -382,7 +400,8 @@
      "doc": "README.md",
      "section": "### 2.1",
      "anchor": "| B0 ",
-     "col": 2
+     "col": 2,
+     "pattern": "± {v}"
     }
    ]
   },
@@ -402,7 +421,8 @@
      "doc": "README.md",
      "section": "### 2.1",
      "anchor": "| B0 ",
-     "col": 3
+     "col": 3,
+     "pattern": "{v} ±"
     }
    ]
   },
@@ -422,7 +442,8 @@
      "doc": "README.md",
      "section": "### 2.1",
      "anchor": "| B0 ",
-     "col": 3
+     "col": 3,
+     "pattern": "± {v}"
     }
    ]
   },
@@ -442,12 +463,14 @@
      "doc": "README.md",
      "section": "### 2.1",
      "anchor": "| B0 ",
-     "col": 4
+     "col": 4,
+     "pattern": "{v} ±"
     },
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### B3.",
-     "anchor": "수치(seed 3개"
+     "anchor": "수치(seed 3개",
+     "pattern": "FN B0 {v}"
     }
    ]
   },
@@ -467,7 +490,8 @@
      "doc": "README.md",
      "section": "### 2.1",
      "anchor": "| B0 ",
-     "col": 4
+     "col": 4,
+     "pattern": "± {v}"
     }
    ]
   },
@@ -487,12 +511,14 @@
      "doc": "README.md",
      "section": "### 2.1",
      "anchor": "| B0 ",
-     "col": 5
+     "col": 5,
+     "pattern": "{v} ±"
     },
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### B3.",
-     "anchor": "수치(seed 3개"
+     "anchor": "수치(seed 3개",
+     "pattern": "test Dice B0 {v}"
     }
    ]
   },
@@ -512,12 +538,14 @@
      "doc": "README.md",
      "section": "### 2.1",
      "anchor": "| B0 ",
-     "col": 5
+     "col": 5,
+     "pattern": "± {v}"
     },
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### B3.",
-     "anchor": "수치(seed 3개"
+     "anchor": "수치(seed 3개",
+     "pattern": "0.7846 ± {v}"
     }
    ]
   },
@@ -537,7 +565,8 @@
      "doc": "README.md",
      "section": "### 2.1",
      "anchor": "| E1 ",
-     "col": 2
+     "col": 2,
+     "pattern": "{v} ±"
     }
    ]
   },
@@ -557,7 +586,8 @@
      "doc": "README.md",
      "section": "### 2.1",
      "anchor": "| E1 ",
-     "col": 2
+     "col": 2,
+     "pattern": "± {v}"
     }
    ]
   },
@@ -577,7 +607,8 @@
      "doc": "README.md",
      "section": "### 2.1",
      "anchor": "| E1 ",
-     "col": 3
+     "col": 3,
+     "pattern": "{v} ±"
     }
    ]
   },
@@ -597,7 +628,8 @@
      "doc": "README.md",
      "section": "### 2.1",
      "anchor": "| E1 ",
-     "col": 3
+     "col": 3,
+     "pattern": "± {v}"
     }
    ]
   },
@@ -617,7 +649,8 @@
      "doc": "README.md",
      "section": "### 2.1",
      "anchor": "| E1 ",
-     "col": 4
+     "col": 4,
+     "pattern": "{v} ±"
     }
    ]
   },
@@ -637,7 +670,8 @@
      "doc": "README.md",
      "section": "### 2.1",
      "anchor": "| E1 ",
-     "col": 4
+     "col": 4,
+     "pattern": "± {v}"
     }
    ]
   },
@@ -657,12 +691,14 @@
      "doc": "README.md",
      "section": "### 2.1",
      "anchor": "| E1 ",
-     "col": 5
+     "col": 5,
+     "pattern": "{v} ±"
     },
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### B3.",
-     "anchor": "수치(seed 3개"
+     "anchor": "수치(seed 3개",
+     "pattern": "E1 {v} ±"
     }
    ]
   },
@@ -682,12 +718,14 @@
      "doc": "README.md",
      "section": "### 2.1",
      "anchor": "| E1 ",
-     "col": 5
+     "col": 5,
+     "pattern": "± {v}"
     },
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### B3.",
-     "anchor": "수치(seed 3개"
+     "anchor": "수치(seed 3개",
+     "pattern": "0.7835 ± {v}"
     }
    ]
   },
@@ -707,7 +745,8 @@
      "doc": "README.md",
      "section": "### 2.1",
      "anchor": "| L1 ",
-     "col": 2
+     "col": 2,
+     "pattern": "{v} ±"
     }
    ]
   },
@@ -727,7 +766,8 @@
      "doc": "README.md",
      "section": "### 2.1",
      "anchor": "| L1 ",
-     "col": 2
+     "col": 2,
+     "pattern": "± {v}"
     }
    ]
   },
@@ -747,7 +787,8 @@
      "doc": "README.md",
      "section": "### 2.1",
      "anchor": "| L1 ",
-     "col": 3
+     "col": 3,
+     "pattern": "{v} ±"
     }
    ]
   },
@@ -767,7 +808,8 @@
      "doc": "README.md",
      "section": "### 2.1",
      "anchor": "| L1 ",
-     "col": 3
+     "col": 3,
+     "pattern": "± {v}"
     }
    ]
   },
@@ -787,12 +829,14 @@
      "doc": "README.md",
      "section": "### 2.1",
      "anchor": "| L1 ",
-     "col": 4
+     "col": 4,
+     "pattern": "{v} ±"
     },
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### B3.",
-     "anchor": "수치(seed 3개"
+     "anchor": "수치(seed 3개",
+     "pattern": ", L1 {v}"
     }
    ]
   },
@@ -812,7 +856,8 @@
      "doc": "README.md",
      "section": "### 2.1",
      "anchor": "| L1 ",
-     "col": 4
+     "col": 4,
+     "pattern": "± {v}"
     }
    ]
   },
@@ -832,12 +877,14 @@
      "doc": "README.md",
      "section": "### 2.1",
      "anchor": "| L1 ",
-     "col": 5
+     "col": 5,
+     "pattern": "{v} ±"
     },
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### B3.",
-     "anchor": "수치(seed 3개"
+     "anchor": "수치(seed 3개",
+     "pattern": "L1 {v} ±"
     }
    ]
   },
@@ -857,12 +904,14 @@
      "doc": "README.md",
      "section": "### 2.1",
      "anchor": "| L1 ",
-     "col": 5
+     "col": 5,
+     "pattern": "± {v}"
     },
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### B3.",
-     "anchor": "수치(seed 3개"
+     "anchor": "수치(seed 3개",
+     "pattern": "0.7800 ± {v}"
     }
    ]
   },
@@ -882,7 +931,8 @@
      "doc": "README.md",
      "section": "### 2.1",
      "anchor": "| T1 ",
-     "col": 2
+     "col": 2,
+     "pattern": "{v} ±"
     }
    ]
   },
@@ -902,7 +952,8 @@
      "doc": "README.md",
      "section": "### 2.1",
      "anchor": "| T1 ",
-     "col": 2
+     "col": 2,
+     "pattern": "± {v}"
     }
    ]
   },
@@ -922,7 +973,8 @@
      "doc": "README.md",
      "section": "### 2.1",
      "anchor": "| T1 ",
-     "col": 3
+     "col": 3,
+     "pattern": "{v} ±"
     }
    ]
   },
@@ -942,7 +994,8 @@
      "doc": "README.md",
      "section": "### 2.1",
      "anchor": "| T1 ",
-     "col": 3
+     "col": 3,
+     "pattern": "± {v}"
     }
    ]
   },
@@ -962,7 +1015,8 @@
      "doc": "README.md",
      "section": "### 2.1",
      "anchor": "| T1 ",
-     "col": 4
+     "col": 4,
+     "pattern": "{v} ±"
     }
    ]
   },
@@ -982,7 +1036,8 @@
      "doc": "README.md",
      "section": "### 2.1",
      "anchor": "| T1 ",
-     "col": 4
+     "col": 4,
+     "pattern": "± {v}"
     }
    ]
   },
@@ -1002,7 +1057,8 @@
      "doc": "README.md",
      "section": "### 2.1",
      "anchor": "| T1 ",
-     "col": 5
+     "col": 5,
+     "pattern": "{v} ±"
     }
    ]
   },
@@ -1022,7 +1078,8 @@
      "doc": "README.md",
      "section": "### 2.1",
      "anchor": "| T1 ",
-     "col": 5
+     "col": 5,
+     "pattern": "± {v}"
     }
    ]
   },
@@ -1287,7 +1344,8 @@
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### B2.",
-     "anchor": "수치(0531"
+     "anchor": "수치(0531",
+     "pattern": "E1 {v}"
     }
    ]
   },
@@ -1412,7 +1470,8 @@
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### B2.",
-     "anchor": "수치(0531"
+     "anchor": "수치(0531",
+     "pattern": "L1 {v}"
     }
    ]
   },
@@ -1537,7 +1596,8 @@
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### B2.",
-     "anchor": "수치(0531"
+     "anchor": "수치(0531",
+     "pattern": "L2 {v}"
     }
    ]
   },
@@ -1662,7 +1722,8 @@
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### B2.",
-     "anchor": "수치(0531"
+     "anchor": "수치(0531",
+     "pattern": "S1 {v}"
     }
    ]
   },
@@ -1787,7 +1848,8 @@
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### B2.",
-     "anchor": "수치(0531"
+     "anchor": "수치(0531",
+     "pattern": "T1 {v}"
     }
    ]
   },
@@ -1845,7 +1907,8 @@
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### B3.",
-     "anchor": "효과 문턱"
+     "anchor": "효과 문턱",
+     "pattern": "0531 Dice {v}"
     }
    ]
   },
@@ -1873,7 +1936,8 @@
     {
      "doc": "README.md",
      "section": "### 2.2",
-     "anchor": "날짜 폴더별로 다시 집계"
+     "anchor": "날짜 폴더별로 다시 집계",
+     "pattern": "0531 폴더에서만 보인다({v}"
     }
    ]
   },
@@ -1901,7 +1965,8 @@
     {
      "doc": "README.md",
      "section": "### 2.2",
-     "anchor": "날짜 폴더별로 다시 집계"
+     "anchor": "날짜 폴더별로 다시 집계",
+     "pattern": "0601에서는 {v}"
     }
    ]
   },
@@ -1926,12 +1991,14 @@
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### C2.",
-     "anchor": "수치(MEASURED"
+     "anchor": "수치(MEASURED",
+     "pattern": "test {v}장"
     },
     {
      "doc": "README.md",
      "section": "### 2.3",
-     "anchor": "CULane zero-shot (test"
+     "anchor": "CULane zero-shot (test",
+     "pattern": "test {v}장"
     }
    ]
   },
@@ -1951,12 +2018,14 @@
      "doc": "README.md",
      "section": "### 2.3",
      "anchor": "| 전체 |",
-     "col": 2
+     "col": 2,
+     "pattern": "{v} ±"
     },
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### C2.",
-     "anchor": "수치(MEASURED"
+     "anchor": "수치(MEASURED",
+     "pattern": "전체 F1 B0 {v}"
     }
    ]
   },
@@ -1976,12 +2045,14 @@
      "doc": "README.md",
      "section": "### 2.3",
      "anchor": "| normal |",
-     "col": 2
+     "col": 2,
+     "pattern": "{v} ±"
     },
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### C2.",
-     "anchor": "수치(MEASURED"
+     "anchor": "수치(MEASURED",
+     "pattern": "normal B0 {v}"
     }
    ]
   },
@@ -2001,7 +2072,8 @@
      "doc": "README.md",
      "section": "### 2.3",
      "anchor": "| arrow |",
-     "col": 2
+     "col": 2,
+     "pattern": "{v} ±"
     }
    ]
   },
@@ -2021,7 +2093,8 @@
      "doc": "README.md",
      "section": "### 2.3",
      "anchor": "| curve |",
-     "col": 2
+     "col": 2,
+     "pattern": "{v} ±"
     }
    ]
   },
@@ -2041,7 +2114,8 @@
      "doc": "README.md",
      "section": "### 2.3",
      "anchor": "| crowded |",
-     "col": 2
+     "col": 2,
+     "pattern": "{v} ±"
     }
    ]
   },
@@ -2061,7 +2135,8 @@
      "doc": "README.md",
      "section": "### 2.3",
      "anchor": "| dazzle_light |",
-     "col": 2
+     "col": 2,
+     "pattern": "{v} ±"
     }
    ]
   },
@@ -2081,7 +2156,8 @@
      "doc": "README.md",
      "section": "### 2.3",
      "anchor": "| no_line |",
-     "col": 2
+     "col": 2,
+     "pattern": "{v} ±"
     }
    ]
   },
@@ -2101,7 +2177,8 @@
      "doc": "README.md",
      "section": "### 2.3",
      "anchor": "| shadow |",
-     "col": 2
+     "col": 2,
+     "pattern": "{v} ±"
     }
    ]
   },
@@ -2121,12 +2198,14 @@
      "doc": "README.md",
      "section": "### 2.3",
      "anchor": "| night |",
-     "col": 2
+     "col": 2,
+     "pattern": "{v} ±"
     },
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### C2.",
-     "anchor": "수치(MEASURED"
+     "anchor": "수치(MEASURED",
+     "pattern": "night B0 {v}"
     }
    ]
   },
@@ -2146,12 +2225,14 @@
      "doc": "README.md",
      "section": "### 2.3",
      "anchor": "| 전체 |",
-     "col": 2
+     "col": 2,
+     "pattern": "± {v}"
     },
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### C2.",
-     "anchor": "수치(MEASURED"
+     "anchor": "수치(MEASURED",
+     "pattern": "0.1547 ± {v}"
     }
    ]
   },
@@ -2171,7 +2252,8 @@
      "doc": "README.md",
      "section": "### 2.3",
      "anchor": "| normal |",
-     "col": 2
+     "col": 2,
+     "pattern": "± {v}"
     }
    ]
   },
@@ -2191,7 +2273,8 @@
      "doc": "README.md",
      "section": "### 2.3",
      "anchor": "| arrow |",
-     "col": 2
+     "col": 2,
+     "pattern": "± {v}"
     }
    ]
   },
@@ -2211,7 +2294,8 @@
      "doc": "README.md",
      "section": "### 2.3",
      "anchor": "| curve |",
-     "col": 2
+     "col": 2,
+     "pattern": "± {v}"
     }
    ]
   },
@@ -2231,7 +2315,8 @@
      "doc": "README.md",
      "section": "### 2.3",
      "anchor": "| crowded |",
-     "col": 2
+     "col": 2,
+     "pattern": "± {v}"
     }
    ]
   },
@@ -2251,7 +2336,8 @@
      "doc": "README.md",
      "section": "### 2.3",
      "anchor": "| dazzle_light |",
-     "col": 2
+     "col": 2,
+     "pattern": "± {v}"
     }
    ]
   },
@@ -2271,7 +2357,8 @@
      "doc": "README.md",
      "section": "### 2.3",
      "anchor": "| no_line |",
-     "col": 2
+     "col": 2,
+     "pattern": "± {v}"
     }
    ]
   },
@@ -2291,7 +2378,8 @@
      "doc": "README.md",
      "section": "### 2.3",
      "anchor": "| shadow |",
-     "col": 2
+     "col": 2,
+     "pattern": "± {v}"
     }
    ]
   },
@@ -2311,7 +2399,8 @@
      "doc": "README.md",
      "section": "### 2.3",
      "anchor": "| night |",
-     "col": 2
+     "col": 2,
+     "pattern": "± {v}"
     }
    ]
   },
@@ -2330,7 +2419,8 @@
     {
      "doc": "README.md",
      "section": "### 2.3",
-     "anchor": "전체 Recall은"
+     "anchor": "전체 Recall은",
+     "pattern": "Recall은 B0 {v}"
     }
    ]
   },
@@ -2349,7 +2439,8 @@
     {
      "doc": "README.md",
      "section": "### 2.3",
-     "anchor": "전체 Recall은"
+     "anchor": "전체 Recall은",
+     "pattern": "Precision {v} /"
     }
    ]
   },
@@ -2389,12 +2480,14 @@
      "doc": "README.md",
      "section": "### 2.3",
      "anchor": "| 전체 |",
-     "col": 3
+     "col": 3,
+     "pattern": "{v} ±"
     },
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### C2.",
-     "anchor": "수치(MEASURED"
+     "anchor": "수치(MEASURED",
+     "pattern": ", E1 {v} ±"
     }
    ]
   },
@@ -2414,12 +2507,14 @@
      "doc": "README.md",
      "section": "### 2.3",
      "anchor": "| normal |",
-     "col": 3
+     "col": 3,
+     "pattern": "{v} ±"
     },
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### C2.",
-     "anchor": "수치(MEASURED"
+     "anchor": "수치(MEASURED",
+     "pattern": "normal B0 0.3016, E1 {v}"
     }
    ]
   },
@@ -2439,7 +2534,8 @@
      "doc": "README.md",
      "section": "### 2.3",
      "anchor": "| arrow |",
-     "col": 3
+     "col": 3,
+     "pattern": "{v} ±"
     }
    ]
   },
@@ -2459,7 +2555,8 @@
      "doc": "README.md",
      "section": "### 2.3",
      "anchor": "| curve |",
-     "col": 3
+     "col": 3,
+     "pattern": "{v} ±"
     }
    ]
   },
@@ -2479,7 +2576,8 @@
      "doc": "README.md",
      "section": "### 2.3",
      "anchor": "| crowded |",
-     "col": 3
+     "col": 3,
+     "pattern": "{v} ±"
     }
    ]
   },
@@ -2499,7 +2597,8 @@
      "doc": "README.md",
      "section": "### 2.3",
      "anchor": "| dazzle_light |",
-     "col": 3
+     "col": 3,
+     "pattern": "{v} ±"
     }
    ]
   },
@@ -2519,7 +2618,8 @@
      "doc": "README.md",
      "section": "### 2.3",
      "anchor": "| no_line |",
-     "col": 3
+     "col": 3,
+     "pattern": "{v} ±"
     }
    ]
   },
@@ -2539,7 +2639,8 @@
      "doc": "README.md",
      "section": "### 2.3",
      "anchor": "| shadow |",
-     "col": 3
+     "col": 3,
+     "pattern": "{v} ±"
     }
    ]
   },
@@ -2559,12 +2660,14 @@
      "doc": "README.md",
      "section": "### 2.3",
      "anchor": "| night |",
-     "col": 3
+     "col": 3,
+     "pattern": "{v} ±"
     },
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### C2.",
-     "anchor": "수치(MEASURED"
+     "anchor": "수치(MEASURED",
+     "pattern": "night B0 0.0023, E1 {v}"
     }
    ]
   },
@@ -2584,12 +2687,14 @@
      "doc": "README.md",
      "section": "### 2.3",
      "anchor": "| 전체 |",
-     "col": 3
+     "col": 3,
+     "pattern": "± {v}"
     },
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### C2.",
-     "anchor": "수치(MEASURED"
+     "anchor": "수치(MEASURED",
+     "pattern": "0.0886 ± {v}"
     }
    ]
   },
@@ -2609,7 +2714,8 @@
      "doc": "README.md",
      "section": "### 2.3",
      "anchor": "| normal |",
-     "col": 3
+     "col": 3,
+     "pattern": "± {v}"
     }
    ]
   },
@@ -2629,7 +2735,8 @@
      "doc": "README.md",
      "section": "### 2.3",
      "anchor": "| arrow |",
-     "col": 3
+     "col": 3,
+     "pattern": "± {v}"
     }
    ]
   },
@@ -2649,7 +2756,8 @@
      "doc": "README.md",
      "section": "### 2.3",
      "anchor": "| curve |",
-     "col": 3
+     "col": 3,
+     "pattern": "± {v}"
     }
    ]
   },
@@ -2669,7 +2777,8 @@
      "doc": "README.md",
      "section": "### 2.3",
      "anchor": "| crowded |",
-     "col": 3
+     "col": 3,
+     "pattern": "± {v}"
     }
    ]
   },
@@ -2689,7 +2798,8 @@
      "doc": "README.md",
      "section": "### 2.3",
      "anchor": "| dazzle_light |",
-     "col": 3
+     "col": 3,
+     "pattern": "± {v}"
     }
    ]
   },
@@ -2709,7 +2819,8 @@
      "doc": "README.md",
      "section": "### 2.3",
      "anchor": "| no_line |",
-     "col": 3
+     "col": 3,
+     "pattern": "± {v}"
     }
    ]
   },
@@ -2729,7 +2840,8 @@
      "doc": "README.md",
      "section": "### 2.3",
      "anchor": "| shadow |",
-     "col": 3
+     "col": 3,
+     "pattern": "± {v}"
     }
    ]
   },
@@ -2749,7 +2861,8 @@
      "doc": "README.md",
      "section": "### 2.3",
      "anchor": "| night |",
-     "col": 3
+     "col": 3,
+     "pattern": "± {v}"
     }
    ]
   },
@@ -2768,7 +2881,8 @@
     {
      "doc": "README.md",
      "section": "### 2.3",
-     "anchor": "전체 Recall은"
+     "anchor": "전체 Recall은",
+     "pattern": ", E1 {v}다"
     }
    ]
   },
@@ -2787,7 +2901,8 @@
     {
      "doc": "README.md",
      "section": "### 2.3",
-     "anchor": "전체 Recall은"
+     "anchor": "전체 Recall은",
+     "pattern": "/ {v})"
     }
    ]
   },
@@ -3006,7 +3121,8 @@
     {
      "doc": "README.md",
      "section": "### 2.3",
-     "anchor": "사전 등록 판정:"
+     "anchor": "사전 등록 판정:",
+     "pattern": "「{v}」"
     }
    ]
   },
@@ -3044,7 +3160,8 @@
     {
      "doc": "README.md",
      "section": "### 2.3",
-     "anchor": "사전 등록 판정:"
+     "anchor": "사전 등록 판정:",
+     "pattern": "간격은 {v}"
     }
    ]
   },
@@ -3068,7 +3185,8 @@
     {
      "doc": "README.md",
      "section": "### 2.3",
-     "anchor": "H1(기술 통계"
+     "anchor": "H1(기술 통계",
+     "pattern": "B0 {v}개"
     }
    ]
   },
@@ -3092,7 +3210,8 @@
     {
      "doc": "README.md",
      "section": "### 2.3",
-     "anchor": "H1(기술 통계"
+     "anchor": "H1(기술 통계",
+     "pattern": "E1 {v}개"
     }
    ]
   },
@@ -3157,7 +3276,8 @@
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### D1.",
-     "anchor": "수치(forward"
+     "anchor": "수치(forward",
+     "pattern": "PyTorch FP32 B0 {v}"
     }
    ]
   },
@@ -3202,7 +3322,8 @@
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### D1.",
-     "anchor": "수치(forward"
+     "anchor": "수치(forward",
+     "pattern": "B0 {v} ms"
     }
    ]
   },
@@ -3241,7 +3362,8 @@
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### D2.",
-     "anchor": "수치(CUDA"
+     "anchor": "수치(CUDA",
+     "pattern": "B0 {v}"
     }
    ]
   },
@@ -3260,7 +3382,8 @@
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### D2.",
-     "anchor": "수치(CUDA"
+     "anchor": "수치(CUDA",
+     "pattern": "화소 {v} /"
     }
    ]
   },
@@ -3325,7 +3448,8 @@
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### D1.",
-     "anchor": "수치(forward"
+     "anchor": "수치(forward",
+     "pattern": "PyTorch FP32 B0 7.87, E1 {v}"
     }
    ]
   },
@@ -3370,7 +3494,8 @@
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### D1.",
-     "anchor": "수치(forward"
+     "anchor": "수치(forward",
+     "pattern": "E1 {v} ms"
     }
    ]
   },
@@ -3409,7 +3534,8 @@
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### D2.",
-     "anchor": "수치(CUDA"
+     "anchor": "수치(CUDA",
+     "pattern": "E1 {v}"
     }
    ]
   },
@@ -3428,7 +3554,8 @@
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### D2.",
-     "anchor": "수치(CUDA"
+     "anchor": "수치(CUDA",
+     "pattern": "화소 3 / {v} /"
     }
    ]
   },
@@ -3493,7 +3620,8 @@
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### D1.",
-     "anchor": "수치(forward"
+     "anchor": "수치(forward",
+     "pattern": "E1 7.75, M1 {v} ms"
     }
    ]
   },
@@ -3538,7 +3666,8 @@
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### D1.",
-     "anchor": "수치(forward"
+     "anchor": "수치(forward",
+     "pattern": "M1 {v} ms"
     }
    ]
   },
@@ -3577,7 +3706,8 @@
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### D2.",
-     "anchor": "수치(CUDA"
+     "anchor": "수치(CUDA",
+     "pattern": "M1 {v}"
     }
    ]
   },
@@ -3596,7 +3726,8 @@
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### D2.",
-     "anchor": "수치(CUDA"
+     "anchor": "수치(CUDA",
+     "pattern": "화소 3 / 11 / {v}개"
     }
    ]
   },
@@ -3615,12 +3746,14 @@
     {
      "doc": "README.md",
      "section": "## 3.",
-     "anchor": "CARLA 3클래스"
+     "anchor": "CARLA 3클래스",
+     "pattern": "DiceMulti {v}"
     },
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### C1.",
-     "anchor": "수치:"
+     "anchor": "수치:",
+     "pattern": "DiceMulti {v}"
     }
    ]
   },
@@ -3639,12 +3772,14 @@
     {
      "doc": "README.md",
      "section": "## 3.",
-     "anchor": "CARLA 3클래스"
+     "anchor": "CARLA 3클래스",
+     "pattern": "클래스 평균 {v}"
     },
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### C1.",
-     "anchor": "수치:"
+     "anchor": "수치:",
+     "pattern": "차선 평균 {v}"
     }
    ]
   },
@@ -3663,12 +3798,14 @@
     {
      "doc": "README.md",
      "section": "## 3.",
-     "anchor": "CARLA 3클래스"
+     "anchor": "CARLA 3클래스",
+     "pattern": "val {v}장 중"
     },
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### C1.",
-     "anchor": "수치:"
+     "anchor": "수치:",
+     "pattern": "/{v}장"
     }
    ]
   },
@@ -3687,12 +3824,14 @@
     {
      "doc": "README.md",
      "section": "## 3.",
-     "anchor": "CARLA 3클래스"
+     "anchor": "CARLA 3클래스",
+     "pattern": "중 {v}장이"
     },
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### C1.",
-     "anchor": "수치:"
+     "anchor": "수치:",
+     "pattern": "val {v}/"
     }
    ]
   },
@@ -3717,7 +3856,8 @@
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### B4.",
-     "anchor": "수치(B0"
+     "anchor": "수치(B0",
+     "pattern": "먼 차선 {v}"
     }
    ]
   },
@@ -3762,7 +3902,8 @@
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### B4.",
-     "anchor": "수치(B0"
+     "anchor": "수치(B0",
+     "pattern": "바랜 노면 {v}"
     }
    ]
   },
@@ -3807,7 +3948,8 @@
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### B4.",
-     "anchor": "수치(B0"
+     "anchor": "수치(B0",
+     "pattern": "가림 {v}"
     }
    ]
   },
@@ -3852,7 +3994,8 @@
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### B4.",
-     "anchor": "수치(B0"
+     "anchor": "수치(B0",
+     "pattern": "라벨 차이 {v}"
     }
    ]
   },
@@ -3936,12 +4079,14 @@
     {
      "doc": "README.md",
      "section": "## 4.",
-     "anchor": "V1 예측 경로 재현"
+     "anchor": "V1 예측 경로 재현",
+     "pattern": "|ΔAcc| {v}"
     },
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### E1.",
-     "anchor": "수치(MEASURED"
+     "anchor": "수치(MEASURED",
+     "pattern": "|ΔAcc| {v}"
     }
    ]
   },
@@ -3965,12 +4110,14 @@
     {
      "doc": "README.md",
      "section": "## 4.",
-     "anchor": "V1 예측 경로 재현"
+     "anchor": "V1 예측 경로 재현",
+     "pattern": "|ΔFP| {v}"
     },
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### E1.",
-     "anchor": "수치(MEASURED"
+     "anchor": "수치(MEASURED",
+     "pattern": "|ΔFP| {v}"
     }
    ]
   },
@@ -3994,12 +4141,14 @@
     {
      "doc": "README.md",
      "section": "## 4.",
-     "anchor": "V1 예측 경로 재현"
+     "anchor": "V1 예측 경로 재현",
+     "pattern": "|ΔFN| {v}"
     },
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### E1.",
-     "anchor": "수치(MEASURED"
+     "anchor": "수치(MEASURED",
+     "pattern": "|ΔFN| {v}"
     }
    ]
   },
@@ -4018,7 +4167,8 @@
     {
      "doc": "README.md",
      "section": "## 4.",
-     "anchor": "V1 예측 경로 재현"
+     "anchor": "V1 예측 경로 재현",
+     "pattern": "→ 「{v}」"
     }
    ]
   },
@@ -4037,12 +4187,14 @@
     {
      "doc": "README.md",
      "section": "## 4.",
-     "anchor": "V2 F1 교차 확인"
+     "anchor": "V2 F1 교차 확인",
+     "pattern": "|ΔF1| 최대 {v}"
     },
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### E1.",
-     "anchor": "수치(MEASURED"
+     "anchor": "수치(MEASURED",
+     "pattern": "|ΔF1| 최대 {v}"
     }
    ]
   },
@@ -4061,7 +4213,8 @@
     {
      "doc": "README.md",
      "section": "## 4.",
-     "anchor": "V2 F1 교차 확인"
+     "anchor": "V2 F1 교차 확인",
+     "pattern": "→ 「{v}」"
     }
    ]
   },
@@ -4076,7 +4229,8 @@
     {
      "doc": "README.md",
      "section": "## 1.",
-     "anchor": "기존 Kaggle 점수는"
+     "anchor": "기존 Kaggle 점수는",
+     "pattern": "Public {v}"
     }
    ]
   },
@@ -4091,12 +4245,14 @@
     {
      "doc": "README.md",
      "section": "## 1.",
-     "anchor": "기존 Kaggle 점수는"
+     "anchor": "기존 Kaggle 점수는",
+     "pattern": "Private {v}"
     },
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### A2.",
-     "anchor": "수치:"
+     "anchor": "수치:",
+     "pattern": "Kaggle Private {v}"
     }
    ]
   },
@@ -4111,12 +4267,14 @@
     {
      "doc": "README.md",
      "section": "### 2.1",
-     "anchor": "논문 수치(Acc"
+     "anchor": "논문 수치(Acc",
+     "pattern": "Acc {v}–"
     },
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### A2.",
-     "anchor": "수치:"
+     "anchor": "수치:",
+     "pattern": "Acc {v}–"
     }
    ]
   },
@@ -4131,12 +4289,14 @@
     {
      "doc": "README.md",
      "section": "### 2.1",
-     "anchor": "논문 수치(Acc"
+     "anchor": "논문 수치(Acc",
+     "pattern": "–{v}%"
     },
     {
      "doc": "docs/DECK_SUMMARY.md",
      "section": "### A2.",
-     "anchor": "수치:"
+     "anchor": "수치:",
+     "pattern": "–{v}%"
     }
    ]
   }
