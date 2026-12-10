@@ -1,0 +1,14 @@
+{
+  "check": "V1 CULane 예측 경로로 TuSimple test 재현",
+  "criteria": {
+    "written": "2026-12-10, 실행 전",
+    "model": "B0_s42 (selection.json의 체크포인트·후처리 그대로)",
+    "images": 2782,
+    "reference": "results/runs/B0_s42/test.json 의 tusimple.accuracy / fp / fn",
+    "rule": "|dAcc| <= 0.001 그리고 |dFP| <= 0.002 그리고 |dFN| <= 0.002 이면 「일치」, 아니면 「불일치」",
+    "on_mismatch": "원인을 찾아 기록한다. 수치를 맞추려고 결과를 보고 코드를 고치지 않는다. 고치면 무엇을 왜 고쳤는지 남긴다.",
+    "path_under_test": "predict_culane.CulaneTest 전처리 -> predict_culane.infer(mode P) -> predict_culane.lut -> tusimple.mask_to_lanes. TuSimple은 1280x720(16:9)이므로 패딩 높이 0",
+    "not_covered": "CULane 좌표 역변환(lanes_to_culane_text)과 h_samples 260..710 고정은 CULane 전용이라 이 검사에 들어가지 않는다"
+  },
+  "status": "not run"
+}

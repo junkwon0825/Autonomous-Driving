@@ -1,0 +1,14 @@
+{
+  "check": "V2 CULane F1 구현 교차 확인",
+  "criteria": {
+    "written": "2026-12-10, 실행 전",
+    "prediction": "experiments/culane_pred/B0_s42_P (test 34,680장)",
+    "ours": "src/lane_segmentation/culane.py (scripts/evaluate_culane.py가 쓰는 함수)",
+    "other": "third_party/culane_metric/culane_metric.py (CLRNet, official=True: 스플라인 보간, 590x1640, 굵기 30, IoU 0.5)",
+    "rule": "crossroad를 뺀 8개 범주와 전체에서 |dF1| <= 0.005 이면 「일치」. crossroad는 FP 개수의 상대 차 <= 0.005 이면 「일치」. 하나라도 넘으면 「불일치」",
+    "on_mismatch": "어느 단계(보간, 선 굵기·그리기, 매칭, 빈 파일 처리)에서 갈리는지 찾는다. 보고된 CULane 수치는 바꾸지 않는다.",
+    "time_limit": "1시간을 넘으면 중단하고 기록",
+    "limit": "공식 C++ 도구는 사용하지 않는다"
+  },
+  "status": "not run"
+}
