@@ -3,6 +3,7 @@
 학부 Kaggle 차선 분할 모델을 TuSimple 공식 지표로 다시 평가했다. 한 번에 한 항목씩 바꾼 비교에서 **사전에 정한 효과 기준을 넘은 변경은 없었고**, TuSimple로만 학습한 모델은 CULane에서 **대부분의 차선을 놓쳤다**.
 
 - 과정: [docs/JOURNEY.md](docs/JOURNEY.md) · 수치별 근거: [docs/EVIDENCE.md](docs/EVIDENCE.md) · 해석: [docs/conclusions.md](docs/conclusions.md) · 실험 기록: [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md)
+- 발표 자료(34장, 학부 과제 + 고도화): [docs/deck/lane_segmentation_deck.pdf](docs/deck/lane_segmentation_deck.pdf)
 - 수치 등급: **MEASURED**(이 저장소에서 실행) · **RECORDED**(기존 기록) · **EXTERNAL**(외부 문헌) · **PLANNED**(안 함). 표시가 없으면 MEASURED다.
 - TuSimple 지표는 로컬에서 공식 스크립트로 계산했다. **리더보드 제출이 아니다.**
 
